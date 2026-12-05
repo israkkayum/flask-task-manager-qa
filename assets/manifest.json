@@ -1,0 +1,22 @@
+{
+  "bootstrap.min.css": {
+    "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css",
+    "sha256": "7f1d37f0d90b6385354c2ac10e2bb91563c46bd7a266ed351222ebcac8496c2a"
+  },
+  "bootstrap.bundle.min.js": {
+    "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js",
+    "sha256": "aa53d582f97eb594c2a5cc5824574707f9ba9837bce3046bfa5f3556860f4e04"
+  },
+  "bootstrap-icons.css": {
+    "url": "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css",
+    "sha256": "d8824f7067cdfea38afec7e9ffaf072125266824206d69ef1f112d72153a505e"
+  },
+  "fonts/bootstrap-icons.woff2": {
+    "url": "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/fonts/bootstrap-icons.woff2",
+    "sha256": "cfe45b981d1b91b173361a34cfce5f60893dbd1ac4af2c3ac11fc17552c5401f"
+  },
+  "fonts/bootstrap-icons.woff": {
+    "url": "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/fonts/bootstrap-icons.woff",
+    "sha256": "999550fafbfbc0e0474b3b5c945df287b079d2a23dc07dcc6240a7d2f18e081d"
+  }
+}

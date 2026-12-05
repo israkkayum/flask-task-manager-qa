@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="11.928" timestamp="2026-12-06T01:35:36.308748+06:00" hostname="israks-MacBook-Air.local"><testcase classname="tests.playwright.test_browser" name="test_create_and_reload" time="2.374" /><testcase classname="tests.playwright.test_browser" name="test_required_input_blocks_blank" time="0.616" /><testcase classname="tests.playwright.test_browser" name="test_whitespace_title_is_ignored" time="0.598" /><testcase classname="tests.playwright.test_browser" name="test_edit_workflow_and_reload" time="0.731" /><testcase classname="tests.playwright.test_browser" name="test_complete_then_reopen" time="1.093" /><testcase classname="tests.playwright.test_browser" name="test_delete_persists_after_reload" time="0.758" /><testcase classname="tests.playwright.test_browser" name="test_documented_deadline_control_exists" time="5.570"><failure message="AssertionError: Locator expected to have count '1'&#10;Actual value: 0 &#10;Call log:&#10;  - Expect &quot;to_have_count&quot; locator(&quot;#new-task-form input[type=\&quot;date\&quot;]&quot;) with timeout 5000ms&#10;  - waiting for locator(&quot;#new-task-form input[type=\&quot;date\&quot;]&quot;)&#10;    14 × locator resolved to 0 elements&#10;       - unexpected value &quot;0&quot;">tests/playwright/test_browser.py:78: in test_documented_deadline_control_exists
+    expect(page.locator('#new-task-form input[type="date"]')).to_have_count(1)
+E   AssertionError: Locator expected to have count '1'
+E   Actual value: 0 
+E   Call log:
+E     - Expect "to_have_count" locator("#new-task-form input[type=\"date\"]") with timeout 5000ms
+E     - waiting for locator("#new-task-form input[type=\"date\"]")
+E       14 × locator resolved to 0 elements
+E          - unexpected value "0"</failure></testcase></testsuite></testsuites>

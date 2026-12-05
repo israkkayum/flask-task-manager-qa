@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/.venv311/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/SQA_Project
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 4 items
+
+non_functional/test_quality_attributes.py::test_keyboard_create_complete_delete PASSED [ 25%]
+non_functional/test_quality_attributes.py::test_add_button_accessible_name FAILED [ 50%]
+non_functional/test_quality_attributes.py::test_chromium_workflow PASSED [ 75%]
+non_functional/test_quality_attributes.py::test_mobile_viewport_workflow PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_add_button_accessible_name ________________________
+non_functional/test_quality_attributes.py:45: in test_add_button_accessible_name
+    expect(button).to_have_accessible_name(re.compile(r"\b(add|create)\b", re.IGNORECASE))
+E   AssertionError: Locator expected to have accessible name
+E   Actual value:  
+E   Call log:
+E     - Expect "to_have_accessible_name" locator("#new-task-form button") with timeout 5000ms
+E     - waiting for locator("#new-task-form button")
+E       14 × locator resolved to <button type="submit" class="btn btn-primary rounded-end">…</button>
+E          - unexpected value ""
+E   
+E   Aria snapshot:
+E   - button ""
+- generated xml file: /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/SQA_Project/test-results/20261206-013002/non_functional/junit.xml -
+=========================== short test summary info ============================
+FAILED non_functional/test_quality_attributes.py::test_add_button_accessible_name
+========================= 1 failed, 3 passed in 8.03s ==========================

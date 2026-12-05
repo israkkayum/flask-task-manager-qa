@@ -1,0 +1,108 @@
+[
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 13:02:14 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 13:02:14 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/tasks",
+    "request": {
+      "json": {
+        "title": "SQA INT-03 d0333c1f"
+      }
+    },
+    "status": 201,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 13:02:14 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "73",
+      "Connection": "close"
+    },
+    "response": "{\"completed\":false,\"deadline\":null,\"id\":1,\"title\":\"SQA INT-03 d0333c1f\"}\n"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/tasks",
+    "request": {
+      "json": {
+        "title": "Invalid",
+        "deadline": "2026-13-01"
+      }
+    },
+    "status": 400,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 13:02:14 GMT",
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Length": "144",
+      "Connection": "close"
+    },
+    "response": "<!doctype html>\n<html lang=en>\n<title>400 Bad Request</title>\n<h1>Bad Request</h1>\n<p>Invalid date format for deadline; expected YYYY-MM-DD</p>\n"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 13:02:14 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "75",
+      "Connection": "close"
+    },
+    "response": "[{\"completed\":false,\"deadline\":null,\"id\":1,\"title\":\"SQA INT-03 d0333c1f\"}]\n"
+  },
+  {
+    "method": "DELETE",
+    "endpoint": "/tasks/1",
+    "request": {},
+    "status": 204,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 13:02:14 GMT",
+      "Content-Type": "text/html; charset=utf-8",
+      "Connection": "close"
+    },
+    "response": ""
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 13:02:14 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  }
+]

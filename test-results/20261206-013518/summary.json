@@ -1,0 +1,1346 @@
+{
+  "run_id": "20261206-013518",
+  "started_dhaka": "2026-12-06T01:35:18.152696+06:00",
+  "finished_dhaka": "2026-12-06T01:35:56.911356+06:00",
+  "application": {
+    "name": "Flask Task Manager",
+    "repository": "https://github.com/BinaryNectar/task-manager.git",
+    "commit": "83d90a8b6bf970a93028e56f1dbe66926bbbeab0",
+    "source_directory": "../.work/application",
+    "selection": "One small, existing Python application with a service layer, REST CRUD, SQLite, and a browser UI. Functional areas: task lifecycle, completion tracking, deadline management.",
+    "modifications": "No upstream source changes. The QA harness uses a temporary working directory for SQLite and rewrites only CDN asset URLs to an identical local asset cache."
+  },
+  "planned": 48,
+  "executed": 48,
+  "passed": 41,
+  "failed": 7,
+  "blocked": 0,
+  "not_run": 0,
+  "execution_rate": 100.0,
+  "pass_rate": 85.41666666666667,
+  "source_hashes": {
+    "README.md": "d927e5648c45ed394c563a5115d116638052b507affa363e3c751c1f278d1740",
+    "app.py": "d29d6b5fbe7c3616a20469d5c01a01f072e1f797cfe2474b3b87dd3a7c762c1d",
+    "database.py": "f496dd3292220f98e65692ddba9fce5a0631b45c8e7ce6cc66df05f0a00a31a6",
+    "models.py": "ba70e81c35381bfd6a95cfd99916c22711bb0c97310842080ef6070b313cbe5a",
+    "requirements.txt": "8891d16e533a9751cbe1ec25bbae3747ac5bd3338e31aaf2726616ee67ec4dd0",
+    "routes.py": "64da478d14284f2d5e5a11ea25ddc8eae2fd90b7a9aa09d3b7679ad48635c495",
+    "services.py": "8a36a803e62093e557e089d216918e175163519c32888a50e970d6be25667f33",
+    "static/index.html": "da5f220a2043acf4962f950a0be21fac92c28e3a9059b01c82fd81c65ca254bd",
+    "test_routes.py": "9502f6f48ad197a4c7e78e976de934c016539731dfba17b6be1e64659681f830"
+  },
+  "qa_code_hashes": {
+    "conftest.py": "40e0c758a7991dc756460fc0edad24a75e56d101bc9381c48713a55857bcb2af",
+    "non_functional/test_quality_attributes.py": "1b527f4afebae687871be82cb7f98ac433aa3c747ab3dadb924803ee6a0b6046",
+    "qa_support.py": "3b9cacdfa7a8bb7c49491a4803554dd1a9734bc51e3377fee19cf3d56414526d",
+    "scripts/run_all.py": "576af3e393f33581cb73336c93189ad0ff92202d87ef45ac645e69df0e103ac0",
+    "scripts/serve_application.py": "05a2fb24cfbdb890d27490dfeb80bf16e745b6ad4ea5cedac75174d2957be442",
+    "scripts/setup_application.py": "ba5ab0c105487c411d32b45a61eaf104c75231261229502c714edb8f1bd837ee",
+    "tests/api/test_task_api.py": "dd26152b48581e8565af0d928617ad1ae97a706f4e705cff9cb2ce98819f6490",
+    "tests/integration/test_data_flow.py": "35ec7700b6d13787cb76e9521f882ad690710d2bfac2f2295eae86ddf904c960",
+    "tests/playwright/test_browser.py": "ee13426296b2835ca0190d69808ab17bfdfa0f1c146b3016a1a026cedeb34cca",
+    "tests/selenium/test_browser.py": "5979db1b4d0a27e64b8ab56de77e824ea351a56d87753d5ed4cf3e2721e55bea",
+    "tests/unit/test_business_logic.py": "fa7f2308815471b81e0852bec18579abd86524e6e1aa5e4dbef557a1c14c227c"
+  },
+  "tests": [
+    {
+      "id": "UT-01",
+      "suite": "unit",
+      "requirement": "R-DEADLINE",
+      "objective_expected": "A valid ISO date becomes the corresponding date value.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/unit/test_business_logic.py",
+      "function": "test_parse_valid_deadline",
+      "nodeid": "tests/unit/test_business_logic.py::test_parse_valid_deadline",
+      "status": "Pass",
+      "duration_seconds": 0.2878,
+      "detail": ""
+    },
+    {
+      "id": "UT-02",
+      "suite": "unit",
+      "requirement": "R-DEADLINE",
+      "objective_expected": "Leap-year February 29 is accepted.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/unit/test_business_logic.py",
+      "function": "test_parse_leap_day",
+      "nodeid": "tests/unit/test_business_logic.py::test_parse_leap_day",
+      "status": "Pass",
+      "duration_seconds": 0.0004,
+      "detail": ""
+    },
+    {
+      "id": "UT-03",
+      "suite": "unit",
+      "requirement": "R-DEADLINE",
+      "objective_expected": "February 29 in a non-leap year raises HTTP 400.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/unit/test_business_logic.py",
+      "function": "test_reject_non_leap_day",
+      "nodeid": "tests/unit/test_business_logic.py::test_reject_non_leap_day",
+      "status": "Pass",
+      "duration_seconds": 0.0005,
+      "detail": ""
+    },
+    {
+      "id": "UT-04",
+      "suite": "unit",
+      "requirement": "R-DEADLINE",
+      "objective_expected": "An omitted deadline remains None.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/unit/test_business_logic.py",
+      "function": "test_optional_deadline",
+      "nodeid": "tests/unit/test_business_logic.py::test_optional_deadline",
+      "status": "Pass",
+      "duration_seconds": 0.0003,
+      "detail": ""
+    },
+    {
+      "id": "UT-05",
+      "suite": "unit",
+      "requirement": "R-DATA",
+      "objective_expected": "Model serialization preserves ID, title, ISO date, and completion.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/unit/test_business_logic.py",
+      "function": "test_serialize_dated_completed_task",
+      "nodeid": "tests/unit/test_business_logic.py::test_serialize_dated_completed_task",
+      "status": "Pass",
+      "duration_seconds": 0.001,
+      "detail": ""
+    },
+    {
+      "id": "UT-06",
+      "suite": "unit",
+      "requirement": "R-DATA",
+      "objective_expected": "Serialization preserves Unicode and a null optional deadline.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/unit/test_business_logic.py",
+      "function": "test_serialize_optional_date_and_unicode",
+      "nodeid": "tests/unit/test_business_logic.py::test_serialize_optional_date_and_unicode",
+      "status": "Pass",
+      "duration_seconds": 0.0003,
+      "detail": ""
+    },
+    {
+      "id": "UT-07",
+      "suite": "unit",
+      "requirement": "R-LIFECYCLE",
+      "objective_expected": "Create adds, commits, refreshes, and closes the session.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/unit/test_business_logic.py",
+      "function": "test_service_create_defaults_and_commit",
+      "nodeid": "tests/unit/test_business_logic.py::test_service_create_defaults_and_commit",
+      "status": "Pass",
+      "duration_seconds": 0.002,
+      "detail": ""
+    },
+    {
+      "id": "UT-08",
+      "suite": "unit",
+      "requirement": "R-LIFECYCLE",
+      "objective_expected": "Missing task raises TaskNotFoundError and closes the session.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/unit/test_business_logic.py",
+      "function": "test_service_get_missing_closes_session",
+      "nodeid": "tests/unit/test_business_logic.py::test_service_get_missing_closes_session",
+      "status": "Pass",
+      "duration_seconds": 0.0011,
+      "detail": ""
+    },
+    {
+      "id": "UT-09",
+      "suite": "unit",
+      "requirement": "R-COMPLETION",
+      "objective_expected": "An explicit False reopens a completed task without changing its title.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/unit/test_business_logic.py",
+      "function": "test_service_update_false_is_not_ignored",
+      "nodeid": "tests/unit/test_business_logic.py::test_service_update_false_is_not_ignored",
+      "status": "Pass",
+      "duration_seconds": 0.0015,
+      "detail": ""
+    },
+    {
+      "id": "UT-10",
+      "suite": "unit",
+      "requirement": "R-LIFECYCLE",
+      "objective_expected": "Updating an absent task raises and does not commit.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/unit/test_business_logic.py",
+      "function": "test_service_update_missing_does_not_commit",
+      "nodeid": "tests/unit/test_business_logic.py::test_service_update_missing_does_not_commit",
+      "status": "Pass",
+      "duration_seconds": 0.0012,
+      "detail": ""
+    },
+    {
+      "id": "UT-11",
+      "suite": "unit",
+      "requirement": "R-LIFECYCLE",
+      "objective_expected": "Delete removes the located object and commits exactly once.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/unit/test_business_logic.py",
+      "function": "test_service_delete_commits",
+      "nodeid": "tests/unit/test_business_logic.py::test_service_delete_commits",
+      "status": "Pass",
+      "duration_seconds": 0.0015,
+      "detail": ""
+    },
+    {
+      "id": "UT-12",
+      "suite": "unit",
+      "requirement": "R-DATA",
+      "objective_expected": "A commit failure propagates and the service always closes its session.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/unit/test_business_logic.py",
+      "function": "test_service_failure_still_closes_session",
+      "nodeid": "tests/unit/test_business_logic.py::test_service_failure_still_closes_session",
+      "status": "Pass",
+      "duration_seconds": 0.0016,
+      "detail": ""
+    },
+    {
+      "id": "API-01",
+      "suite": "api",
+      "requirement": "R-LIFECYCLE",
+      "objective_expected": "POST /tasks creates a JSON task with status 201 and default values.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/api/test_task_api.py",
+      "function": "test_create_valid_task",
+      "nodeid": "tests/api/test_task_api.py::test_create_valid_task",
+      "status": "Pass",
+      "duration_seconds": 0.3773,
+      "detail": ""
+    },
+    {
+      "id": "API-02",
+      "suite": "api",
+      "requirement": "R-LIFECYCLE",
+      "objective_expected": "GET /tasks/<id> returns the exact previously created task with status 200.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/api/test_task_api.py",
+      "function": "test_retrieve_existing_task",
+      "nodeid": "tests/api/test_task_api.py::test_retrieve_existing_task",
+      "status": "Pass",
+      "duration_seconds": 0.0189,
+      "detail": ""
+    },
+    {
+      "id": "API-03",
+      "suite": "api",
+      "requirement": "R-VALIDATION",
+      "objective_expected": "POST /tasks without title returns 400 with explanatory feedback and stores nothing.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/api/test_task_api.py",
+      "function": "test_missing_title",
+      "nodeid": "tests/api/test_task_api.py::test_missing_title",
+      "status": "Pass",
+      "duration_seconds": 0.0147,
+      "detail": ""
+    },
+    {
+      "id": "API-04",
+      "suite": "api",
+      "requirement": "R-VALIDATION",
+      "objective_expected": "POST /tasks with malformed JSON returns 400 and stores nothing.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/api/test_task_api.py",
+      "function": "test_malformed_json",
+      "nodeid": "tests/api/test_task_api.py::test_malformed_json",
+      "status": "Pass",
+      "duration_seconds": 0.0126,
+      "detail": ""
+    },
+    {
+      "id": "API-05",
+      "suite": "api",
+      "requirement": "R-DEADLINE",
+      "objective_expected": "POST /tasks accepts the valid leap-day boundary 2028-02-29.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/api/test_task_api.py",
+      "function": "test_leap_year_boundary",
+      "nodeid": "tests/api/test_task_api.py::test_leap_year_boundary",
+      "status": "Pass",
+      "duration_seconds": 0.0153,
+      "detail": ""
+    },
+    {
+      "id": "API-06",
+      "suite": "api",
+      "requirement": "R-DEADLINE",
+      "objective_expected": "POST /tasks rejects impossible 2027-02-29 with 400 and leaves no task.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/api/test_task_api.py",
+      "function": "test_invalid_calendar_boundary",
+      "nodeid": "tests/api/test_task_api.py::test_invalid_calendar_boundary",
+      "status": "Pass",
+      "duration_seconds": 0.0107,
+      "detail": ""
+    },
+    {
+      "id": "API-07",
+      "suite": "api",
+      "requirement": "R-LIFECYCLE",
+      "objective_expected": "GET /tasks/<id> returns 404 for an absent resource.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/api/test_task_api.py",
+      "function": "test_missing_resource",
+      "nodeid": "tests/api/test_task_api.py::test_missing_resource",
+      "status": "Pass",
+      "duration_seconds": 0.0106,
+      "detail": ""
+    },
+    {
+      "id": "API-08",
+      "suite": "api",
+      "requirement": "R-COMPLETION",
+      "objective_expected": "PUT /tasks/<id> updates title/completion and later GET preserves both.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/api/test_task_api.py",
+      "function": "test_update_title_and_completion",
+      "nodeid": "tests/api/test_task_api.py::test_update_title_and_completion",
+      "status": "Pass",
+      "duration_seconds": 0.0202,
+      "detail": ""
+    },
+    {
+      "id": "API-09",
+      "suite": "api",
+      "requirement": "R-LIFECYCLE",
+      "objective_expected": "DELETE /tasks/<id> returns empty 204; subsequent GET returns 404.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/api/test_task_api.py",
+      "function": "test_delete_and_not_found",
+      "nodeid": "tests/api/test_task_api.py::test_delete_and_not_found",
+      "status": "Pass",
+      "duration_seconds": 0.0157,
+      "detail": ""
+    },
+    {
+      "id": "API-10",
+      "suite": "api",
+      "requirement": "A-01",
+      "objective_expected": "Required titles must be nonblank; an empty title should return 400 and create nothing.",
+      "defect": "DEF-01",
+      "attribute": null,
+      "file": "tests/api/test_task_api.py",
+      "function": "test_empty_title_rejected",
+      "nodeid": "tests/api/test_task_api.py::test_empty_title_rejected",
+      "status": "Fail",
+      "duration_seconds": 0.0154,
+      "detail": "tests/api/test_task_api.py:94: in test_empty_title_rejected\n    assert response.status_code == 400, f\"Empty title accepted: {response.status_code} {response.text}\"\nE   AssertionError: Empty title accepted: 201 {\"completed\":false,\"deadline\":null,\"id\":1,\"title\":\"\"}\nE     \nE   assert 201 == 400\nE    +  where 201 = <Response [201]>.status_code"
+    },
+    {
+      "id": "API-11",
+      "suite": "api",
+      "requirement": "A-02",
+      "objective_expected": "Wrong-type deadline is a client error (400), never an unhandled server error.",
+      "defect": "DEF-02",
+      "attribute": null,
+      "file": "tests/api/test_task_api.py",
+      "function": "test_numeric_deadline_validation",
+      "nodeid": "tests/api/test_task_api.py::test_numeric_deadline_validation",
+      "status": "Fail",
+      "duration_seconds": 0.0138,
+      "detail": "tests/api/test_task_api.py:103: in test_numeric_deadline_validation\n    assert response.status_code == 400, f\"Wrong-type deadline returned {response.status_code}: {response.text}\"\nE   AssertionError: Wrong-type deadline returned 500: <!doctype html>\nE     <html lang=en>\nE     <title>500 Internal Server Error</title>\nE     <h1>Internal Server Error</h1>\nE     <p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\nE     \nE   assert 500 == 400\nE    +  where 500 = <Response [500]>.status_code"
+    },
+    {
+      "id": "API-12",
+      "suite": "api",
+      "requirement": "A-03",
+      "objective_expected": "Explicit null clears an optional deadline, while an omitted field preserves it.",
+      "defect": "DEF-03",
+      "attribute": null,
+      "file": "tests/api/test_task_api.py",
+      "function": "test_clear_optional_deadline",
+      "nodeid": "tests/api/test_task_api.py::test_clear_optional_deadline",
+      "status": "Fail",
+      "duration_seconds": 0.016,
+      "detail": "tests/api/test_task_api.py:115: in test_clear_optional_deadline\n    assert response.json()[\"deadline\"] is None, f\"Deadline was not cleared: {response.text}\"\nE   AssertionError: Deadline was not cleared: {\"completed\":false,\"deadline\":\"2026-12-15\",\"id\":1,\"title\":\"SQA API-12 c5aff0d1\"}\nE     \nE   assert '2026-12-15' is None"
+    },
+    {
+      "id": "API-13",
+      "suite": "api",
+      "requirement": "A-02",
+      "objective_expected": "PUT expects a JSON object; a JSON array should return 400 without a state change.",
+      "defect": "DEF-04",
+      "attribute": null,
+      "file": "tests/api/test_task_api.py",
+      "function": "test_non_object_update_payload",
+      "nodeid": "tests/api/test_task_api.py::test_non_object_update_payload",
+      "status": "Fail",
+      "duration_seconds": 0.015,
+      "detail": "tests/api/test_task_api.py:126: in test_non_object_update_payload\n    assert response.status_code == 400, f\"JSON array returned {response.status_code}: {response.text}\"\nE   AssertionError: JSON array returned 500: <!doctype html>\nE     <html lang=en>\nE     <title>500 Internal Server Error</title>\nE     <h1>Internal Server Error</h1>\nE     <p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\nE     \nE   assert 500 == 400\nE    +  where 500 = <Response [500]>.status_code"
+    },
+    {
+      "id": "API-14",
+      "suite": "api",
+      "requirement": "A-01",
+      "objective_expected": "A null required title should return validation error 400 and store nothing.",
+      "defect": "DEF-01",
+      "attribute": null,
+      "file": "tests/api/test_task_api.py",
+      "function": "test_null_title_rejected",
+      "nodeid": "tests/api/test_task_api.py::test_null_title_rejected",
+      "status": "Fail",
+      "duration_seconds": 0.0248,
+      "detail": "tests/api/test_task_api.py:135: in test_null_title_rejected\n    assert response.status_code == 400, f\"Null title returned {response.status_code}: {response.text}\"\nE   AssertionError: Null title returned 500: <!doctype html>\nE     <html lang=en>\nE     <title>500 Internal Server Error</title>\nE     <h1>Internal Server Error</h1>\nE     <p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\nE     \nE   assert 500 == 400\nE    +  where 500 = <Response [500]>.status_code"
+    },
+    {
+      "id": "INT-01",
+      "suite": "integration",
+      "requirement": "R-DATA",
+      "objective_expected": "HTTP route -> service -> SQLite persists exact task fields, read via independent SQL.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/integration/test_data_flow.py",
+      "function": "test_api_create_matches_sqlite",
+      "nodeid": "tests/integration/test_data_flow.py::test_api_create_matches_sqlite",
+      "status": "Pass",
+      "duration_seconds": 0.3802,
+      "detail": ""
+    },
+    {
+      "id": "INT-02",
+      "suite": "integration",
+      "requirement": "R-DATA",
+      "objective_expected": "API -> database -> UI displays a newly created task after refresh.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/integration/test_data_flow.py",
+      "function": "test_api_create_appears_in_browser",
+      "nodeid": "tests/integration/test_data_flow.py::test_api_create_appears_in_browser",
+      "status": "Pass",
+      "duration_seconds": 1.7533,
+      "detail": ""
+    },
+    {
+      "id": "INT-03",
+      "suite": "integration",
+      "requirement": "R-VALIDATION",
+      "objective_expected": "Invalid API date is rejected before service persistence; existing SQL data is unchanged.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/integration/test_data_flow.py",
+      "function": "test_rejected_date_leaves_database_unchanged",
+      "nodeid": "tests/integration/test_data_flow.py::test_rejected_date_leaves_database_unchanged",
+      "status": "Pass",
+      "duration_seconds": 0.0163,
+      "detail": ""
+    },
+    {
+      "id": "INT-04",
+      "suite": "integration",
+      "requirement": "R-DATA",
+      "objective_expected": "UI create -> completion -> backend -> independent SQL preserves title and completion.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/integration/test_data_flow.py",
+      "function": "test_browser_create_complete_matches_sqlite",
+      "nodeid": "tests/integration/test_data_flow.py::test_browser_create_complete_matches_sqlite",
+      "status": "Pass",
+      "duration_seconds": 0.7411,
+      "detail": ""
+    },
+    {
+      "id": "INT-05",
+      "suite": "integration",
+      "requirement": "R-DATA",
+      "objective_expected": "API deletion propagates to independent SQLite and refreshed browser state.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/integration/test_data_flow.py",
+      "function": "test_delete_propagates_to_sqlite_and_ui",
+      "nodeid": "tests/integration/test_data_flow.py::test_delete_propagates_to_sqlite_and_ui",
+      "status": "Pass",
+      "duration_seconds": 0.5662,
+      "detail": ""
+    },
+    {
+      "id": "SEL-01",
+      "suite": "selenium",
+      "requirement": "R-LIFECYCLE",
+      "objective_expected": "Create a task, reload, and verify the same visible title.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/selenium/test_browser.py",
+      "function": "test_create_and_reload",
+      "nodeid": "tests/selenium/test_browser.py::test_create_and_reload",
+      "status": "Pass",
+      "duration_seconds": 3.0344,
+      "detail": ""
+    },
+    {
+      "id": "SEL-02",
+      "suite": "selenium",
+      "requirement": "R-VALIDATION",
+      "objective_expected": "Native required validation blocks an empty title and creates no record.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/selenium/test_browser.py",
+      "function": "test_required_input_blocks_blank",
+      "nodeid": "tests/selenium/test_browser.py::test_required_input_blocks_blank",
+      "status": "Pass",
+      "duration_seconds": 0.9048,
+      "detail": ""
+    },
+    {
+      "id": "SEL-03",
+      "suite": "selenium",
+      "requirement": "R-VALIDATION",
+      "objective_expected": "Whitespace-only input is trimmed and never persisted.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/selenium/test_browser.py",
+      "function": "test_whitespace_title_is_ignored",
+      "nodeid": "tests/selenium/test_browser.py::test_whitespace_title_is_ignored",
+      "status": "Pass",
+      "duration_seconds": 0.93,
+      "detail": ""
+    },
+    {
+      "id": "SEL-04",
+      "suite": "selenium",
+      "requirement": "R-LIFECYCLE",
+      "objective_expected": "Create -> edit prompt -> reload preserves the edited title.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/selenium/test_browser.py",
+      "function": "test_edit_workflow_and_reload",
+      "nodeid": "tests/selenium/test_browser.py::test_edit_workflow_and_reload",
+      "status": "Pass",
+      "duration_seconds": 2.1298,
+      "detail": ""
+    },
+    {
+      "id": "SEL-05",
+      "suite": "selenium",
+      "requirement": "R-COMPLETION",
+      "objective_expected": "Create -> complete -> reopen updates checkbox and styling after reload.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/selenium/test_browser.py",
+      "function": "test_complete_then_reopen",
+      "nodeid": "tests/selenium/test_browser.py::test_complete_then_reopen",
+      "status": "Pass",
+      "duration_seconds": 2.7221,
+      "detail": ""
+    },
+    {
+      "id": "SEL-06",
+      "suite": "selenium",
+      "requirement": "R-LIFECYCLE",
+      "objective_expected": "Create -> delete -> reload leaves no task row.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/selenium/test_browser.py",
+      "function": "test_delete_persists_after_reload",
+      "nodeid": "tests/selenium/test_browser.py::test_delete_persists_after_reload",
+      "status": "Pass",
+      "duration_seconds": 2.0682,
+      "detail": ""
+    },
+    {
+      "id": "PW-01",
+      "suite": "playwright",
+      "requirement": "R-LIFECYCLE",
+      "objective_expected": "Create a task, reload, and verify the same visible title.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/playwright/test_browser.py",
+      "function": "test_create_and_reload",
+      "nodeid": "tests/playwright/test_browser.py::test_create_and_reload",
+      "status": "Pass",
+      "duration_seconds": 2.3743,
+      "detail": ""
+    },
+    {
+      "id": "PW-02",
+      "suite": "playwright",
+      "requirement": "R-VALIDATION",
+      "objective_expected": "Native required validation blocks empty input and creates no record.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/playwright/test_browser.py",
+      "function": "test_required_input_blocks_blank",
+      "nodeid": "tests/playwright/test_browser.py::test_required_input_blocks_blank",
+      "status": "Pass",
+      "duration_seconds": 0.6155,
+      "detail": ""
+    },
+    {
+      "id": "PW-03",
+      "suite": "playwright",
+      "requirement": "R-VALIDATION",
+      "objective_expected": "Whitespace-only input is trimmed and never persisted.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/playwright/test_browser.py",
+      "function": "test_whitespace_title_is_ignored",
+      "nodeid": "tests/playwright/test_browser.py::test_whitespace_title_is_ignored",
+      "status": "Pass",
+      "duration_seconds": 0.5977,
+      "detail": ""
+    },
+    {
+      "id": "PW-04",
+      "suite": "playwright",
+      "requirement": "R-LIFECYCLE",
+      "objective_expected": "Create -> edit prompt -> reload preserves the edited title.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/playwright/test_browser.py",
+      "function": "test_edit_workflow_and_reload",
+      "nodeid": "tests/playwright/test_browser.py::test_edit_workflow_and_reload",
+      "status": "Pass",
+      "duration_seconds": 0.7311,
+      "detail": ""
+    },
+    {
+      "id": "PW-05",
+      "suite": "playwright",
+      "requirement": "R-COMPLETION",
+      "objective_expected": "Create -> complete -> reopen updates checkbox and styling after reload.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/playwright/test_browser.py",
+      "function": "test_complete_then_reopen",
+      "nodeid": "tests/playwright/test_browser.py::test_complete_then_reopen",
+      "status": "Pass",
+      "duration_seconds": 1.0926,
+      "detail": ""
+    },
+    {
+      "id": "PW-06",
+      "suite": "playwright",
+      "requirement": "R-LIFECYCLE",
+      "objective_expected": "Create -> delete -> reload leaves no task row.",
+      "defect": null,
+      "attribute": null,
+      "file": "tests/playwright/test_browser.py",
+      "function": "test_delete_persists_after_reload",
+      "nodeid": "tests/playwright/test_browser.py::test_delete_persists_after_reload",
+      "status": "Pass",
+      "duration_seconds": 0.7577,
+      "detail": ""
+    },
+    {
+      "id": "PW-07",
+      "suite": "playwright",
+      "requirement": "R-DEADLINE-UI",
+      "objective_expected": "README-promised deadline entry must be available in the new-task form.",
+      "defect": "DEF-05",
+      "attribute": null,
+      "file": "tests/playwright/test_browser.py",
+      "function": "test_documented_deadline_control_exists",
+      "nodeid": "tests/playwright/test_browser.py::test_documented_deadline_control_exists",
+      "status": "Fail",
+      "duration_seconds": 5.5697,
+      "detail": "tests/playwright/test_browser.py:78: in test_documented_deadline_control_exists\n    expect(page.locator('#new-task-form input[type=\"date\"]')).to_have_count(1)\nE   AssertionError: Locator expected to have count '1'\nE   Actual value: 0 \nE   Call log:\nE     - Expect \"to_have_count\" locator(\"#new-task-form input[type=\\\"date\\\"]\") with timeout 5000ms\nE     - waiting for locator(\"#new-task-form input[type=\\\"date\\\"]\")\nE       14 \u00d7 locator resolved to 0 elements\nE          - unexpected value \"0\""
+    },
+    {
+      "id": "NF-01",
+      "suite": "non_functional",
+      "requirement": "R-ACCESS",
+      "objective_expected": "Create, complete, and delete a task using keyboard actions without a focus trap.",
+      "defect": null,
+      "attribute": "Accessibility",
+      "file": "non_functional/test_quality_attributes.py",
+      "function": "test_keyboard_create_complete_delete",
+      "nodeid": "non_functional/test_quality_attributes.py::test_keyboard_create_complete_delete",
+      "status": "Pass",
+      "duration_seconds": 1.126,
+      "detail": ""
+    },
+    {
+      "id": "NF-02",
+      "suite": "non_functional",
+      "requirement": "A-04",
+      "objective_expected": "The Add submit button needs a meaningful name describing Add/Create, not a private-use icon glyph.",
+      "defect": "DEF-06",
+      "attribute": "Accessibility",
+      "file": "non_functional/test_quality_attributes.py",
+      "function": "test_add_button_accessible_name",
+      "nodeid": "non_functional/test_quality_attributes.py::test_add_button_accessible_name",
+      "status": "Fail",
+      "duration_seconds": 5.5301,
+      "detail": "non_functional/test_quality_attributes.py:45: in test_add_button_accessible_name\n    expect(button).to_have_accessible_name(re.compile(r\"\\b(add|create)\\b\", re.IGNORECASE))\nE   AssertionError: Locator expected to have accessible name\nE   Actual value: \uf64d \nE   Call log:\nE     - Expect \"to_have_accessible_name\" locator(\"#new-task-form button\") with timeout 5000ms\nE     - waiting for locator(\"#new-task-form button\")\nE       14 \u00d7 locator resolved to <button type=\"submit\" class=\"btn btn-primary rounded-end\">\u2026</button>\nE          - unexpected value \"\uf64d\"\nE   \nE   Aria snapshot:\nE   - button \"\uf64d\""
+    },
+    {
+      "id": "NF-03",
+      "suite": "non_functional",
+      "requirement": "R-COMPAT",
+      "objective_expected": "Chromium at 1280x800 supports create/complete/reload without page errors or horizontal overflow.",
+      "defect": null,
+      "attribute": "Compatibility",
+      "file": "non_functional/test_quality_attributes.py",
+      "function": "test_chromium_workflow",
+      "nodeid": "non_functional/test_quality_attributes.py::test_chromium_workflow",
+      "status": "Pass",
+      "duration_seconds": 0.785,
+      "detail": ""
+    },
+    {
+      "id": "NF-04",
+      "suite": "non_functional",
+      "requirement": "R-COMPAT",
+      "objective_expected": "Chromium at 390x844 supports the same create/complete/reload workflow without errors or overflow.",
+      "defect": null,
+      "attribute": "Compatibility",
+      "file": "non_functional/test_quality_attributes.py",
+      "function": "test_mobile_viewport_workflow",
+      "nodeid": "non_functional/test_quality_attributes.py::test_mobile_viewport_workflow",
+      "status": "Pass",
+      "duration_seconds": 0.7262,
+      "detail": ""
+    }
+  ],
+  "suites": [
+    {
+      "suite": "unit",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "-v",
+        "--tb=short",
+        "--junitxml=./test-results/20261206-013518/unit/junit.xml",
+        "--cov=services",
+        "--cov=models",
+        "--cov=routes",
+        "--cov-branch",
+        "--cov-report=json:./test-results/20261206-013518/unit/coverage.json",
+        "--cov-report=html:./test-results/20261206-013518/unit/coverage-html",
+        "--cov-report=term-missing"
+      ],
+      "exit_code": 0,
+      "environment": {
+        "timestamp_dhaka": "2026-12-06T01:35:19.028550+06:00",
+        "os": "macOS-27.3-arm64-arm-64bit",
+        "python": "3.11.14 (main, Oct  9 2025, 16:16:55) [Clang 17.0.0 (clang-1700.6.3.2)]",
+        "application": {
+          "name": "Flask Task Manager",
+          "repository": "https://github.com/BinaryNectar/task-manager.git",
+          "commit": "83d90a8b6bf970a93028e56f1dbe66926bbbeab0",
+          "source_directory": "../.work/application",
+          "selection": "One small, existing Python application with a service layer, REST CRUD, SQLite, and a browser UI. Functional areas: task lifecycle, completion tracking, deadline management.",
+          "modifications": "No upstream source changes. The QA harness uses a temporary working directory for SQLite and rewrites only CDN asset URLs to an identical local asset cache."
+        },
+        "packages": {
+          "Flask": "2.2.2",
+          "Werkzeug": "2.2.2",
+          "SQLAlchemy": "2.1.9",
+          "pytest": "9.2.0",
+          "selenium": "4.54.0",
+          "playwright": "1.65.3",
+          "requests": "2.34.2",
+          "pytest-cov": "7.1.0"
+        },
+        "pytest_exit_code": 0
+      },
+      "tests": [
+        {
+          "id": "UT-01",
+          "nodeid": "tests/unit/test_business_logic.py::test_parse_valid_deadline",
+          "suite": "unit",
+          "status": "Pass",
+          "duration_seconds": 0.2878,
+          "detail": ""
+        },
+        {
+          "id": "UT-02",
+          "nodeid": "tests/unit/test_business_logic.py::test_parse_leap_day",
+          "suite": "unit",
+          "status": "Pass",
+          "duration_seconds": 0.0004,
+          "detail": ""
+        },
+        {
+          "id": "UT-03",
+          "nodeid": "tests/unit/test_business_logic.py::test_reject_non_leap_day",
+          "suite": "unit",
+          "status": "Pass",
+          "duration_seconds": 0.0005,
+          "detail": ""
+        },
+        {
+          "id": "UT-04",
+          "nodeid": "tests/unit/test_business_logic.py::test_optional_deadline",
+          "suite": "unit",
+          "status": "Pass",
+          "duration_seconds": 0.0003,
+          "detail": ""
+        },
+        {
+          "id": "UT-05",
+          "nodeid": "tests/unit/test_business_logic.py::test_serialize_dated_completed_task",
+          "suite": "unit",
+          "status": "Pass",
+          "duration_seconds": 0.001,
+          "detail": ""
+        },
+        {
+          "id": "UT-06",
+          "nodeid": "tests/unit/test_business_logic.py::test_serialize_optional_date_and_unicode",
+          "suite": "unit",
+          "status": "Pass",
+          "duration_seconds": 0.0003,
+          "detail": ""
+        },
+        {
+          "id": "UT-07",
+          "nodeid": "tests/unit/test_business_logic.py::test_service_create_defaults_and_commit",
+          "suite": "unit",
+          "status": "Pass",
+          "duration_seconds": 0.002,
+          "detail": ""
+        },
+        {
+          "id": "UT-08",
+          "nodeid": "tests/unit/test_business_logic.py::test_service_get_missing_closes_session",
+          "suite": "unit",
+          "status": "Pass",
+          "duration_seconds": 0.0011,
+          "detail": ""
+        },
+        {
+          "id": "UT-09",
+          "nodeid": "tests/unit/test_business_logic.py::test_service_update_false_is_not_ignored",
+          "suite": "unit",
+          "status": "Pass",
+          "duration_seconds": 0.0015,
+          "detail": ""
+        },
+        {
+          "id": "UT-10",
+          "nodeid": "tests/unit/test_business_logic.py::test_service_update_missing_does_not_commit",
+          "suite": "unit",
+          "status": "Pass",
+          "duration_seconds": 0.0012,
+          "detail": ""
+        },
+        {
+          "id": "UT-11",
+          "nodeid": "tests/unit/test_business_logic.py::test_service_delete_commits",
+          "suite": "unit",
+          "status": "Pass",
+          "duration_seconds": 0.0015,
+          "detail": ""
+        },
+        {
+          "id": "UT-12",
+          "nodeid": "tests/unit/test_business_logic.py::test_service_failure_still_closes_session",
+          "suite": "unit",
+          "status": "Pass",
+          "duration_seconds": 0.0016,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "suite": "api",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "tests/api",
+        "-v",
+        "--tb=short",
+        "--junitxml=./test-results/20261206-013518/api/junit.xml"
+      ],
+      "exit_code": 1,
+      "environment": {
+        "timestamp_dhaka": "2026-12-06T01:35:19.974379+06:00",
+        "os": "macOS-27.3-arm64-arm-64bit",
+        "python": "3.11.14 (main, Oct  9 2025, 16:16:55) [Clang 17.0.0 (clang-1700.6.3.2)]",
+        "application": {
+          "name": "Flask Task Manager",
+          "repository": "https://github.com/BinaryNectar/task-manager.git",
+          "commit": "83d90a8b6bf970a93028e56f1dbe66926bbbeab0",
+          "source_directory": "../.work/application",
+          "selection": "One small, existing Python application with a service layer, REST CRUD, SQLite, and a browser UI. Functional areas: task lifecycle, completion tracking, deadline management.",
+          "modifications": "No upstream source changes. The QA harness uses a temporary working directory for SQLite and rewrites only CDN asset URLs to an identical local asset cache."
+        },
+        "packages": {
+          "Flask": "2.2.2",
+          "Werkzeug": "2.2.2",
+          "SQLAlchemy": "2.1.9",
+          "pytest": "9.2.0",
+          "selenium": "4.54.0",
+          "playwright": "1.65.3",
+          "requests": "2.34.2",
+          "pytest-cov": "7.1.0"
+        },
+        "pytest_exit_code": 1
+      },
+      "tests": [
+        {
+          "id": "API-01",
+          "nodeid": "tests/api/test_task_api.py::test_create_valid_task",
+          "suite": "api",
+          "status": "Pass",
+          "duration_seconds": 0.3773,
+          "detail": ""
+        },
+        {
+          "id": "API-02",
+          "nodeid": "tests/api/test_task_api.py::test_retrieve_existing_task",
+          "suite": "api",
+          "status": "Pass",
+          "duration_seconds": 0.0189,
+          "detail": ""
+        },
+        {
+          "id": "API-03",
+          "nodeid": "tests/api/test_task_api.py::test_missing_title",
+          "suite": "api",
+          "status": "Pass",
+          "duration_seconds": 0.0147,
+          "detail": ""
+        },
+        {
+          "id": "API-04",
+          "nodeid": "tests/api/test_task_api.py::test_malformed_json",
+          "suite": "api",
+          "status": "Pass",
+          "duration_seconds": 0.0126,
+          "detail": ""
+        },
+        {
+          "id": "API-05",
+          "nodeid": "tests/api/test_task_api.py::test_leap_year_boundary",
+          "suite": "api",
+          "status": "Pass",
+          "duration_seconds": 0.0153,
+          "detail": ""
+        },
+        {
+          "id": "API-06",
+          "nodeid": "tests/api/test_task_api.py::test_invalid_calendar_boundary",
+          "suite": "api",
+          "status": "Pass",
+          "duration_seconds": 0.0107,
+          "detail": ""
+        },
+        {
+          "id": "API-07",
+          "nodeid": "tests/api/test_task_api.py::test_missing_resource",
+          "suite": "api",
+          "status": "Pass",
+          "duration_seconds": 0.0106,
+          "detail": ""
+        },
+        {
+          "id": "API-08",
+          "nodeid": "tests/api/test_task_api.py::test_update_title_and_completion",
+          "suite": "api",
+          "status": "Pass",
+          "duration_seconds": 0.0202,
+          "detail": ""
+        },
+        {
+          "id": "API-09",
+          "nodeid": "tests/api/test_task_api.py::test_delete_and_not_found",
+          "suite": "api",
+          "status": "Pass",
+          "duration_seconds": 0.0157,
+          "detail": ""
+        },
+        {
+          "id": "API-10",
+          "nodeid": "tests/api/test_task_api.py::test_empty_title_rejected",
+          "suite": "api",
+          "status": "Fail",
+          "duration_seconds": 0.0154,
+          "detail": "tests/api/test_task_api.py:94: in test_empty_title_rejected\n    assert response.status_code == 400, f\"Empty title accepted: {response.status_code} {response.text}\"\nE   AssertionError: Empty title accepted: 201 {\"completed\":false,\"deadline\":null,\"id\":1,\"title\":\"\"}\nE     \nE   assert 201 == 400\nE    +  where 201 = <Response [201]>.status_code"
+        },
+        {
+          "id": "API-11",
+          "nodeid": "tests/api/test_task_api.py::test_numeric_deadline_validation",
+          "suite": "api",
+          "status": "Fail",
+          "duration_seconds": 0.0138,
+          "detail": "tests/api/test_task_api.py:103: in test_numeric_deadline_validation\n    assert response.status_code == 400, f\"Wrong-type deadline returned {response.status_code}: {response.text}\"\nE   AssertionError: Wrong-type deadline returned 500: <!doctype html>\nE     <html lang=en>\nE     <title>500 Internal Server Error</title>\nE     <h1>Internal Server Error</h1>\nE     <p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\nE     \nE   assert 500 == 400\nE    +  where 500 = <Response [500]>.status_code"
+        },
+        {
+          "id": "API-12",
+          "nodeid": "tests/api/test_task_api.py::test_clear_optional_deadline",
+          "suite": "api",
+          "status": "Fail",
+          "duration_seconds": 0.016,
+          "detail": "tests/api/test_task_api.py:115: in test_clear_optional_deadline\n    assert response.json()[\"deadline\"] is None, f\"Deadline was not cleared: {response.text}\"\nE   AssertionError: Deadline was not cleared: {\"completed\":false,\"deadline\":\"2026-12-15\",\"id\":1,\"title\":\"SQA API-12 c5aff0d1\"}\nE     \nE   assert '2026-12-15' is None"
+        },
+        {
+          "id": "API-13",
+          "nodeid": "tests/api/test_task_api.py::test_non_object_update_payload",
+          "suite": "api",
+          "status": "Fail",
+          "duration_seconds": 0.015,
+          "detail": "tests/api/test_task_api.py:126: in test_non_object_update_payload\n    assert response.status_code == 400, f\"JSON array returned {response.status_code}: {response.text}\"\nE   AssertionError: JSON array returned 500: <!doctype html>\nE     <html lang=en>\nE     <title>500 Internal Server Error</title>\nE     <h1>Internal Server Error</h1>\nE     <p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\nE     \nE   assert 500 == 400\nE    +  where 500 = <Response [500]>.status_code"
+        },
+        {
+          "id": "API-14",
+          "nodeid": "tests/api/test_task_api.py::test_null_title_rejected",
+          "suite": "api",
+          "status": "Fail",
+          "duration_seconds": 0.0248,
+          "detail": "tests/api/test_task_api.py:135: in test_null_title_rejected\n    assert response.status_code == 400, f\"Null title returned {response.status_code}: {response.text}\"\nE   AssertionError: Null title returned 500: <!doctype html>\nE     <html lang=en>\nE     <title>500 Internal Server Error</title>\nE     <h1>Internal Server Error</h1>\nE     <p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\nE     \nE   assert 500 == 400\nE    +  where 500 = <Response [500]>.status_code"
+        }
+      ]
+    },
+    {
+      "suite": "integration",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "tests/integration",
+        "-v",
+        "--tb=short",
+        "--junitxml=./test-results/20261206-013518/integration/junit.xml"
+      ],
+      "exit_code": 0,
+      "environment": {
+        "timestamp_dhaka": "2026-12-06T01:35:23.740435+06:00",
+        "os": "macOS-27.3-arm64-arm-64bit",
+        "python": "3.11.14 (main, Oct  9 2025, 16:16:55) [Clang 17.0.0 (clang-1700.6.3.2)]",
+        "application": {
+          "name": "Flask Task Manager",
+          "repository": "https://github.com/BinaryNectar/task-manager.git",
+          "commit": "83d90a8b6bf970a93028e56f1dbe66926bbbeab0",
+          "source_directory": "../.work/application",
+          "selection": "One small, existing Python application with a service layer, REST CRUD, SQLite, and a browser UI. Functional areas: task lifecycle, completion tracking, deadline management.",
+          "modifications": "No upstream source changes. The QA harness uses a temporary working directory for SQLite and rewrites only CDN asset URLs to an identical local asset cache."
+        },
+        "packages": {
+          "Flask": "2.2.2",
+          "Werkzeug": "2.2.2",
+          "SQLAlchemy": "2.1.9",
+          "pytest": "9.2.0",
+          "selenium": "4.54.0",
+          "playwright": "1.65.3",
+          "requests": "2.34.2",
+          "pytest-cov": "7.1.0"
+        },
+        "pytest_exit_code": 0
+      },
+      "tests": [
+        {
+          "id": "INT-01",
+          "nodeid": "tests/integration/test_data_flow.py::test_api_create_matches_sqlite",
+          "suite": "integration",
+          "status": "Pass",
+          "duration_seconds": 0.3802,
+          "detail": ""
+        },
+        {
+          "id": "INT-02",
+          "nodeid": "tests/integration/test_data_flow.py::test_api_create_appears_in_browser",
+          "suite": "integration",
+          "status": "Pass",
+          "duration_seconds": 1.7533,
+          "detail": ""
+        },
+        {
+          "id": "INT-03",
+          "nodeid": "tests/integration/test_data_flow.py::test_rejected_date_leaves_database_unchanged",
+          "suite": "integration",
+          "status": "Pass",
+          "duration_seconds": 0.0163,
+          "detail": ""
+        },
+        {
+          "id": "INT-04",
+          "nodeid": "tests/integration/test_data_flow.py::test_browser_create_complete_matches_sqlite",
+          "suite": "integration",
+          "status": "Pass",
+          "duration_seconds": 0.7411,
+          "detail": ""
+        },
+        {
+          "id": "INT-05",
+          "nodeid": "tests/integration/test_data_flow.py::test_delete_propagates_to_sqlite_and_ui",
+          "suite": "integration",
+          "status": "Pass",
+          "duration_seconds": 0.5662,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "suite": "selenium",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "tests/selenium",
+        "-v",
+        "--tb=short",
+        "--junitxml=./test-results/20261206-013518/selenium/junit.xml"
+      ],
+      "exit_code": 0,
+      "environment": {
+        "timestamp_dhaka": "2026-12-06T01:35:35.872022+06:00",
+        "os": "macOS-27.3-arm64-arm-64bit",
+        "python": "3.11.14 (main, Oct  9 2025, 16:16:55) [Clang 17.0.0 (clang-1700.6.3.2)]",
+        "application": {
+          "name": "Flask Task Manager",
+          "repository": "https://github.com/BinaryNectar/task-manager.git",
+          "commit": "83d90a8b6bf970a93028e56f1dbe66926bbbeab0",
+          "source_directory": "../.work/application",
+          "selection": "One small, existing Python application with a service layer, REST CRUD, SQLite, and a browser UI. Functional areas: task lifecycle, completion tracking, deadline management.",
+          "modifications": "No upstream source changes. The QA harness uses a temporary working directory for SQLite and rewrites only CDN asset URLs to an identical local asset cache."
+        },
+        "packages": {
+          "Flask": "2.2.2",
+          "Werkzeug": "2.2.2",
+          "SQLAlchemy": "2.1.9",
+          "pytest": "9.2.0",
+          "selenium": "4.54.0",
+          "playwright": "1.65.3",
+          "requests": "2.34.2",
+          "pytest-cov": "7.1.0"
+        },
+        "pytest_exit_code": 0
+      },
+      "tests": [
+        {
+          "id": "SEL-01",
+          "nodeid": "tests/selenium/test_browser.py::test_create_and_reload",
+          "suite": "selenium",
+          "status": "Pass",
+          "duration_seconds": 3.0344,
+          "detail": ""
+        },
+        {
+          "id": "SEL-02",
+          "nodeid": "tests/selenium/test_browser.py::test_required_input_blocks_blank",
+          "suite": "selenium",
+          "status": "Pass",
+          "duration_seconds": 0.9048,
+          "detail": ""
+        },
+        {
+          "id": "SEL-03",
+          "nodeid": "tests/selenium/test_browser.py::test_whitespace_title_is_ignored",
+          "suite": "selenium",
+          "status": "Pass",
+          "duration_seconds": 0.93,
+          "detail": ""
+        },
+        {
+          "id": "SEL-04",
+          "nodeid": "tests/selenium/test_browser.py::test_edit_workflow_and_reload",
+          "suite": "selenium",
+          "status": "Pass",
+          "duration_seconds": 2.1298,
+          "detail": ""
+        },
+        {
+          "id": "SEL-05",
+          "nodeid": "tests/selenium/test_browser.py::test_complete_then_reopen",
+          "suite": "selenium",
+          "status": "Pass",
+          "duration_seconds": 2.7221,
+          "detail": ""
+        },
+        {
+          "id": "SEL-06",
+          "nodeid": "tests/selenium/test_browser.py::test_delete_persists_after_reload",
+          "suite": "selenium",
+          "status": "Pass",
+          "duration_seconds": 2.0682,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "suite": "playwright",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "tests/playwright",
+        "-v",
+        "--tb=short",
+        "--junitxml=./test-results/20261206-013518/playwright/junit.xml"
+      ],
+      "exit_code": 1,
+      "environment": {
+        "timestamp_dhaka": "2026-12-06T01:35:48.236891+06:00",
+        "os": "macOS-27.3-arm64-arm-64bit",
+        "python": "3.11.14 (main, Oct  9 2025, 16:16:55) [Clang 17.0.0 (clang-1700.6.3.2)]",
+        "application": {
+          "name": "Flask Task Manager",
+          "repository": "https://github.com/BinaryNectar/task-manager.git",
+          "commit": "83d90a8b6bf970a93028e56f1dbe66926bbbeab0",
+          "source_directory": "../.work/application",
+          "selection": "One small, existing Python application with a service layer, REST CRUD, SQLite, and a browser UI. Functional areas: task lifecycle, completion tracking, deadline management.",
+          "modifications": "No upstream source changes. The QA harness uses a temporary working directory for SQLite and rewrites only CDN asset URLs to an identical local asset cache."
+        },
+        "packages": {
+          "Flask": "2.2.2",
+          "Werkzeug": "2.2.2",
+          "SQLAlchemy": "2.1.9",
+          "pytest": "9.2.0",
+          "selenium": "4.54.0",
+          "playwright": "1.65.3",
+          "requests": "2.34.2",
+          "pytest-cov": "7.1.0"
+        },
+        "pytest_exit_code": 1
+      },
+      "tests": [
+        {
+          "id": "PW-01",
+          "nodeid": "tests/playwright/test_browser.py::test_create_and_reload",
+          "suite": "playwright",
+          "status": "Pass",
+          "duration_seconds": 2.3743,
+          "detail": ""
+        },
+        {
+          "id": "PW-02",
+          "nodeid": "tests/playwright/test_browser.py::test_required_input_blocks_blank",
+          "suite": "playwright",
+          "status": "Pass",
+          "duration_seconds": 0.6155,
+          "detail": ""
+        },
+        {
+          "id": "PW-03",
+          "nodeid": "tests/playwright/test_browser.py::test_whitespace_title_is_ignored",
+          "suite": "playwright",
+          "status": "Pass",
+          "duration_seconds": 0.5977,
+          "detail": ""
+        },
+        {
+          "id": "PW-04",
+          "nodeid": "tests/playwright/test_browser.py::test_edit_workflow_and_reload",
+          "suite": "playwright",
+          "status": "Pass",
+          "duration_seconds": 0.7311,
+          "detail": ""
+        },
+        {
+          "id": "PW-05",
+          "nodeid": "tests/playwright/test_browser.py::test_complete_then_reopen",
+          "suite": "playwright",
+          "status": "Pass",
+          "duration_seconds": 1.0926,
+          "detail": ""
+        },
+        {
+          "id": "PW-06",
+          "nodeid": "tests/playwright/test_browser.py::test_delete_persists_after_reload",
+          "suite": "playwright",
+          "status": "Pass",
+          "duration_seconds": 0.7577,
+          "detail": ""
+        },
+        {
+          "id": "PW-07",
+          "nodeid": "tests/playwright/test_browser.py::test_documented_deadline_control_exists",
+          "suite": "playwright",
+          "status": "Fail",
+          "duration_seconds": 5.5697,
+          "detail": "tests/playwright/test_browser.py:78: in test_documented_deadline_control_exists\n    expect(page.locator('#new-task-form input[type=\"date\"]')).to_have_count(1)\nE   AssertionError: Locator expected to have count '1'\nE   Actual value: 0 \nE   Call log:\nE     - Expect \"to_have_count\" locator(\"#new-task-form input[type=\\\"date\\\"]\") with timeout 5000ms\nE     - waiting for locator(\"#new-task-form input[type=\\\"date\\\"]\")\nE       14 \u00d7 locator resolved to 0 elements\nE          - unexpected value \"0\""
+        }
+      ]
+    },
+    {
+      "suite": "non_functional",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "non_functional",
+        "-v",
+        "--tb=short",
+        "--junitxml=./test-results/20261206-013518/non_functional/junit.xml"
+      ],
+      "exit_code": 1,
+      "environment": {
+        "timestamp_dhaka": "2026-12-06T01:35:56.842023+06:00",
+        "os": "macOS-27.3-arm64-arm-64bit",
+        "python": "3.11.14 (main, Oct  9 2025, 16:16:55) [Clang 17.0.0 (clang-1700.6.3.2)]",
+        "application": {
+          "name": "Flask Task Manager",
+          "repository": "https://github.com/BinaryNectar/task-manager.git",
+          "commit": "83d90a8b6bf970a93028e56f1dbe66926bbbeab0",
+          "source_directory": "../.work/application",
+          "selection": "One small, existing Python application with a service layer, REST CRUD, SQLite, and a browser UI. Functional areas: task lifecycle, completion tracking, deadline management.",
+          "modifications": "No upstream source changes. The QA harness uses a temporary working directory for SQLite and rewrites only CDN asset URLs to an identical local asset cache."
+        },
+        "packages": {
+          "Flask": "2.2.2",
+          "Werkzeug": "2.2.2",
+          "SQLAlchemy": "2.1.9",
+          "pytest": "9.2.0",
+          "selenium": "4.54.0",
+          "playwright": "1.65.3",
+          "requests": "2.34.2",
+          "pytest-cov": "7.1.0"
+        },
+        "pytest_exit_code": 1
+      },
+      "tests": [
+        {
+          "id": "NF-01",
+          "nodeid": "non_functional/test_quality_attributes.py::test_keyboard_create_complete_delete",
+          "suite": "non_functional",
+          "status": "Pass",
+          "duration_seconds": 1.126,
+          "detail": ""
+        },
+        {
+          "id": "NF-02",
+          "nodeid": "non_functional/test_quality_attributes.py::test_add_button_accessible_name",
+          "suite": "non_functional",
+          "status": "Fail",
+          "duration_seconds": 5.5301,
+          "detail": "non_functional/test_quality_attributes.py:45: in test_add_button_accessible_name\n    expect(button).to_have_accessible_name(re.compile(r\"\\b(add|create)\\b\", re.IGNORECASE))\nE   AssertionError: Locator expected to have accessible name\nE   Actual value: \uf64d \nE   Call log:\nE     - Expect \"to_have_accessible_name\" locator(\"#new-task-form button\") with timeout 5000ms\nE     - waiting for locator(\"#new-task-form button\")\nE       14 \u00d7 locator resolved to <button type=\"submit\" class=\"btn btn-primary rounded-end\">\u2026</button>\nE          - unexpected value \"\uf64d\"\nE   \nE   Aria snapshot:\nE   - button \"\uf64d\""
+        },
+        {
+          "id": "NF-03",
+          "nodeid": "non_functional/test_quality_attributes.py::test_chromium_workflow",
+          "suite": "non_functional",
+          "status": "Pass",
+          "duration_seconds": 0.785,
+          "detail": ""
+        },
+        {
+          "id": "NF-04",
+          "nodeid": "non_functional/test_quality_attributes.py::test_mobile_viewport_workflow",
+          "suite": "non_functional",
+          "status": "Pass",
+          "duration_seconds": 0.7262,
+          "detail": ""
+        }
+      ]
+    }
+  ]
+}

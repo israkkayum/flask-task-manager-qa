@@ -1,0 +1,89 @@
+[
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Wed, 02 Dec 2026 15:44:58 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Wed, 02 Dec 2026 15:44:58 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/tasks",
+    "request": {
+      "json": {
+        "title": ""
+      }
+    },
+    "status": 201,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Wed, 02 Dec 2026 15:44:58 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "54",
+      "Connection": "close"
+    },
+    "response": "{\"completed\":false,\"deadline\":null,\"id\":1,\"title\":\"\"}\n"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Wed, 02 Dec 2026 15:44:58 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "56",
+      "Connection": "close"
+    },
+    "response": "[{\"completed\":false,\"deadline\":null,\"id\":1,\"title\":\"\"}]\n"
+  },
+  {
+    "method": "DELETE",
+    "endpoint": "/tasks/1",
+    "request": {},
+    "status": 204,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Wed, 02 Dec 2026 15:44:58 GMT",
+      "Content-Type": "text/html; charset=utf-8",
+      "Connection": "close"
+    },
+    "response": ""
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Wed, 02 Dec 2026 15:44:58 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  }
+]

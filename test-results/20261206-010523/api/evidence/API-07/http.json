@@ -1,0 +1,72 @@
+[
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 19:05:25 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 19:05:25 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks/2147483647",
+    "request": {},
+    "status": 404,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 19:05:25 GMT",
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Length": "207",
+      "Connection": "close"
+    },
+    "response": "<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 19:05:25 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 19:05:25 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  }
+]

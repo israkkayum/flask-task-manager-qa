@@ -1,0 +1,60 @@
+{
+  "environment": {
+    "timestamp_dhaka": "2026-12-02T21:45:37.910720+06:00",
+    "os": "macOS-27.3-arm64-arm-64bit",
+    "python": "3.11.14 (main, Oct  9 2025, 16:16:55) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "application": {
+      "name": "Flask Task Manager",
+      "repository": "https://github.com/BinaryNectar/task-manager.git",
+      "commit": "83d90a8b6bf970a93028e56f1dbe66926bbbeab0",
+      "source_directory": "../.work/application",
+      "selection": "One small, existing Python application with a service layer, REST CRUD, SQLite, and a browser UI. Functional areas: task lifecycle, completion tracking, deadline management.",
+      "modifications": "No upstream source changes. The QA harness uses a temporary working directory for SQLite and rewrites only CDN asset URLs to an identical local asset cache."
+    },
+    "packages": {
+      "Flask": "2.2.2",
+      "Werkzeug": "2.2.2",
+      "SQLAlchemy": "2.1.9",
+      "pytest": "9.2.0",
+      "selenium": "4.54.0",
+      "playwright": "1.65.3",
+      "requests": "2.34.2",
+      "pytest-cov": "7.1.0"
+    },
+    "pytest_exit_code": 1
+  },
+  "tests": [
+    {
+      "id": "NF-01",
+      "nodeid": "non_functional/test_quality_attributes.py::test_keyboard_create_complete_delete",
+      "suite": "non_functional",
+      "status": "Pass",
+      "duration_seconds": 1.0722,
+      "detail": ""
+    },
+    {
+      "id": "NF-02",
+      "nodeid": "non_functional/test_quality_attributes.py::test_add_button_accessible_name",
+      "suite": "non_functional",
+      "status": "Fail",
+      "duration_seconds": 5.4902,
+      "detail": "non_functional/test_quality_attributes.py:45: in test_add_button_accessible_name\n    expect(button).to_have_accessible_name(re.compile(r\"\\b(add|create)\\b\", re.IGNORECASE))\nE   AssertionError: Locator expected to have accessible name\nE   Actual value: \uf64d \nE   Call log:\nE     - Expect \"to_have_accessible_name\" locator(\"#new-task-form button\") with timeout 5000ms\nE     - waiting for locator(\"#new-task-form button\")\nE       14 \u00d7 locator resolved to <button type=\"submit\" class=\"btn btn-primary rounded-end\">\u2026</button>\nE          - unexpected value \"\uf64d\"\nE   \nE   Aria snapshot:\nE   - button \"\uf64d\""
+    },
+    {
+      "id": "NF-03",
+      "nodeid": "non_functional/test_quality_attributes.py::test_chromium_workflow",
+      "suite": "non_functional",
+      "status": "Pass",
+      "duration_seconds": 0.765,
+      "detail": ""
+    },
+    {
+      "id": "NF-04",
+      "nodeid": "non_functional/test_quality_attributes.py::test_mobile_viewport_workflow",
+      "suite": "non_functional",
+      "status": "Pass",
+      "duration_seconds": 0.6957,
+      "detail": ""
+    }
+  ]
+}

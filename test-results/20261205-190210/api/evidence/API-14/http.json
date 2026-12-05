@@ -1,0 +1,76 @@
+[
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 13:02:12 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 13:02:12 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/tasks",
+    "request": {
+      "json": {
+        "title": null
+      }
+    },
+    "status": 500,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 13:02:12 GMT",
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Length": "265",
+      "Connection": "close"
+    },
+    "response": "<!doctype html>\n<html lang=en>\n<title>500 Internal Server Error</title>\n<h1>Internal Server Error</h1>\n<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\n"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 13:02:12 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 13:02:12 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  }
+]

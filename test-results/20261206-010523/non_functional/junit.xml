@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="4" time="8.096" timestamp="2026-12-06T01:05:51.361354+06:00" hostname="israks-MacBook-Air.local"><testcase classname="non_functional.test_quality_attributes" name="test_keyboard_create_complete_delete" time="1.057" /><testcase classname="non_functional.test_quality_attributes" name="test_add_button_accessible_name" time="5.511"><failure message="AssertionError: Locator expected to have accessible name&#10;Actual value:  &#10;Call log:&#10;  - Expect &quot;to_have_accessible_name&quot; locator(&quot;#new-task-form button&quot;) with timeout 5000ms&#10;  - waiting for locator(&quot;#new-task-form button&quot;)&#10;    14 × locator resolved to &lt;button type=&quot;submit&quot; class=&quot;btn btn-primary rounded-end&quot;&gt;…&lt;/button&gt;&#10;       - unexpected value &quot;&quot;&#10;&#10;Aria snapshot:&#10;- button &quot;&quot;">non_functional/test_quality_attributes.py:45: in test_add_button_accessible_name
+    expect(button).to_have_accessible_name(re.compile(r"\b(add|create)\b", re.IGNORECASE))
+E   AssertionError: Locator expected to have accessible name
+E   Actual value:  
+E   Call log:
+E     - Expect "to_have_accessible_name" locator("#new-task-form button") with timeout 5000ms
+E     - waiting for locator("#new-task-form button")
+E       14 × locator resolved to &lt;button type="submit" class="btn btn-primary rounded-end"&gt;…&lt;/button&gt;
+E          - unexpected value ""
+E   
+E   Aria snapshot:
+E   - button ""</failure></testcase><testcase classname="non_functional.test_quality_attributes" name="test_chromium_workflow" time="0.704" /><testcase classname="non_functional.test_quality_attributes" name="test_mobile_viewport_workflow" time="0.718" /></testsuite></testsuites>

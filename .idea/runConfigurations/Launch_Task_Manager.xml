@@ -1,0 +1,14 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Launch Task Manager" type="PythonConfigurationType" factoryName="Python">
+    <module name="SQA_Project" />
+    <option name="IS_MODULE_SDK" value="true" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <option name="SCRIPT_NAME" value="$PROJECT_DIR$/.idea/runConfigurations/launch_with_project_python.py" />
+    <option name="PARAMETERS" value="scripts/serve_application.py --database-dir .runtime/manual-demo --port 5055" />
+    <option name="MODULE_MODE" value="false" />
+    <envs>
+      <env name="PYTHONUNBUFFERED" value="1" />
+    </envs>
+    <method v="2" />
+  </configuration>
+</component>

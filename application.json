@@ -1,0 +1,8 @@
+{
+  "name": "Flask Task Manager",
+  "repository": "https://github.com/BinaryNectar/task-manager.git",
+  "commit": "83d90a8b6bf970a93028e56f1dbe66926bbbeab0",
+  "source_directory": "../.work/application",
+  "selection": "One small, existing Python application with a service layer, REST CRUD, SQLite, and a browser UI. Functional areas: task lifecycle, completion tracking, deadline management.",
+  "modifications": "No upstream source changes. The QA harness uses a temporary working directory for SQLite and rewrites only CDN asset URLs to an identical local asset cache."
+}

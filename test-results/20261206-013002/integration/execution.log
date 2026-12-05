@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/.venv311/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/SQA_Project
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 5 items
+
+tests/integration/test_data_flow.py::test_api_create_matches_sqlite PASSED [ 20%]
+tests/integration/test_data_flow.py::test_api_create_appears_in_browser PASSED [ 40%]
+tests/integration/test_data_flow.py::test_rejected_date_leaves_database_unchanged PASSED [ 60%]
+tests/integration/test_data_flow.py::test_browser_create_complete_matches_sqlite PASSED [ 80%]
+tests/integration/test_data_flow.py::test_delete_propagates_to_sqlite_and_ui PASSED [100%]
+
+- generated xml file: /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/SQA_Project/test-results/20261206-013002/integration/junit.xml -
+============================== 5 passed in 3.73s ===============================

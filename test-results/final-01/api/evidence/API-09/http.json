@@ -1,0 +1,103 @@
+[
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Wed, 02 Dec 2026 15:44:58 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Wed, 02 Dec 2026 15:44:58 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/tasks",
+    "request": {
+      "json": {
+        "title": "SQA API-09 33c6d09a"
+      }
+    },
+    "status": 201,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Wed, 02 Dec 2026 15:44:58 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "73",
+      "Connection": "close"
+    },
+    "response": "{\"completed\":false,\"deadline\":null,\"id\":1,\"title\":\"SQA API-09 33c6d09a\"}\n"
+  },
+  {
+    "method": "DELETE",
+    "endpoint": "/tasks/1",
+    "request": {},
+    "status": 204,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Wed, 02 Dec 2026 15:44:58 GMT",
+      "Content-Type": "text/html; charset=utf-8",
+      "Connection": "close"
+    },
+    "response": ""
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks/1",
+    "request": {},
+    "status": 404,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Wed, 02 Dec 2026 15:44:58 GMT",
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Length": "207",
+      "Connection": "close"
+    },
+    "response": "<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Wed, 02 Dec 2026 15:44:58 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Wed, 02 Dec 2026 15:44:58 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  }
+]

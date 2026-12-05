@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task Manager</title>
+    <!-- Bootstrap CSS -->
+    <link href="/__qa_assets/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="/__qa_assets/bootstrap-icons.css" rel="stylesheet">
+    <style>
+      body {
+        background: #f0f2f5;
+        font-family: "Segoe UI", sans-serif;
+      }
+      .navbar {
+        background: linear-gradient(90deg, #4e54c8, #8f94fb);
+      }
+      .card {
+        border-radius: 1rem;
+      }
+      .task-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 1rem;
+        margin-bottom: 0.5rem;
+        border-radius: 0.5rem;
+        background: #ffffff;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .task-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      .task-title {
+        flex-grow: 1;
+        margin: 0 1rem;
+        word-break: break-word;
+      }
+      .completed .task-title {
+        text-decoration: line-through;
+        color: #6c757d;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+          <i class="bi bi-list-task me-2"></i>
+          Task Manager
+        </a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-6">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <!-- New Task Form -->
+              <form id="new-task-form" class="input-group mb-4">
+                <input type="text" id="task-title" class="form-control rounded-start" placeholder="Add a new task..." required="" style="">
+                <button class="btn btn-primary rounded-end" type="submit">
+                  <i class="bi bi-plus-lg"></i>
+                </button>
+              </form>
+
+              <!-- Tasks List -->
+              <div id="tasks-list"><div class="task-item">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="chk-1" onchange="toggleComplete(1, this.checked)" style="">
+            <label class="form-check-label task-title" for="chk-1">
+              SQA INT-02 51f4f6b5
+            </label>
+          </div>
+        <div><button class="btn btn-sm btn-outline-secondary me-2"><i class="bi bi-pencil"></i> Edit</button><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Delete</button></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="/__qa_assets/bootstrap.bundle.min.js"></script>
+    <script>
+      const apiUrl = "/tasks";
+
+      // Load and render tasks
+      async function loadTasks() {
+        const res = await fetch(apiUrl);
+        const tasks = await res.json();
+        const list = document.getElementById("tasks-list");
+        list.innerHTML = "";
+
+        tasks.forEach((task) => {
+          const item = document.createElement("div");
+          item.className = "task-item" + (task.completed ? " completed" : "");
+
+          // Buttons container
+          const buttons = document.createElement("div");
+
+          // Edit button
+          const editBtn = document.createElement("button");
+          editBtn.className = "btn btn-sm btn-outline-secondary me-2";
+          editBtn.innerHTML = `<i class='bi bi-pencil'></i> Edit`;
+          editBtn.onclick = () => editTask(task.id, task.title);
+          buttons.appendChild(editBtn);
+
+          // Delete button
+          const delBtn = document.createElement("button");
+          delBtn.className = "btn btn-sm btn-outline-danger";
+          delBtn.innerHTML = `<i class='bi bi-trash'></i> Delete`;
+          delBtn.onclick = () => deleteTask(task.id);
+          buttons.appendChild(delBtn);
+
+          // Compose item HTML
+          item.innerHTML = `
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="chk-${task.id}"
+                   ${task.completed ? "checked" : ""}
+                   onchange="toggleComplete(${task.id}, this.checked)">
+            <label class="form-check-label task-title" for="chk-${task.id}">
+              ${task.title}
+            </label>
+          </div>
+        `;
+          item.appendChild(buttons);
+          list.appendChild(item);
+        });
+      }
+
+      // Create a new task
+      document
+        .getElementById("new-task-form")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const titleInput = document.getElementById("task-title");
+          const title = titleInput.value.trim();
+          if (!title) return;
+          await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ title }),
+          });
+          titleInput.value = "";
+          loadTasks();
+        });
+
+      // Toggle completed status
+      async function toggleComplete(id, completed) {
+        await fetch(`${apiUrl}/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ completed }),
+        });
+        loadTasks();
+      }
+
+      // Delete a task
+      async function deleteTask(id) {
+        await fetch(`${apiUrl}/${id}`, { method: "DELETE" });
+        loadTasks();
+      }
+
+      // Edit a task's title
+      async function editTask(id, currentTitle) {
+        const newTitle = prompt("Edit task title:", currentTitle);
+        if (newTitle !== null) {
+          const trimmed = newTitle.trim();
+          if (trimmed && trimmed !== currentTitle) {
+            await fetch(`${apiUrl}/${id}`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ title: trimmed }),
+            });
+          }
+          loadTasks();
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", loadTasks);
+    </script>
+  
+
+</body></html>

@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/.venv311/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/SQA_Project
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 12 items
+
+tests/unit/test_business_logic.py::test_parse_valid_deadline PASSED      [  8%]
+tests/unit/test_business_logic.py::test_parse_leap_day PASSED            [ 16%]
+tests/unit/test_business_logic.py::test_reject_non_leap_day PASSED       [ 25%]
+tests/unit/test_business_logic.py::test_optional_deadline PASSED         [ 33%]
+tests/unit/test_business_logic.py::test_serialize_dated_completed_task PASSED [ 41%]
+tests/unit/test_business_logic.py::test_serialize_optional_date_and_unicode PASSED [ 50%]
+tests/unit/test_business_logic.py::test_service_create_defaults_and_commit PASSED [ 58%]
+tests/unit/test_business_logic.py::test_service_get_missing_closes_session PASSED [ 66%]
+tests/unit/test_business_logic.py::test_service_update_false_is_not_ignored PASSED [ 75%]
+tests/unit/test_business_logic.py::test_service_update_missing_does_not_commit PASSED [ 83%]
+tests/unit/test_business_logic.py::test_service_delete_commits PASSED    [ 91%]
+tests/unit/test_business_logic.py::test_service_failure_still_closes_session PASSED [100%]
+
+- generated xml file: /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/SQA_Project/test-results/20261206-010523/unit/junit.xml -
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.11.14-final-0 _______________
+
+Name                                                                              Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------------------------------------------------------------------
+/Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/.work/application/models.py        12      0      0      0   100%
+/Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/.work/application/routes.py        50     25      4      0    50%   44-46, 64-69, 91-104, 129-143, 161-167
+/Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/.work/application/services.py      52      8     12      5    80%   13-17, 25, 47, 49, 50->52, 62
+-----------------------------------------------------------------------------------------------------------------------------
+TOTAL                                                                               114     33     16      5    69%
+Coverage HTML written to dir /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/SQA_Project/test-results/20261206-010523/unit/coverage-html
+Coverage JSON written to file /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/SQA_Project/test-results/20261206-010523/unit/coverage.json
+============================== 12 passed in 0.43s ==============================

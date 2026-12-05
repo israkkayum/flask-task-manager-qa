@@ -1,0 +1,78 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/.venv311/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/SQA_Project
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 14 items
+
+tests/api/test_task_api.py::test_create_valid_task PASSED                [  7%]
+tests/api/test_task_api.py::test_retrieve_existing_task PASSED           [ 14%]
+tests/api/test_task_api.py::test_missing_title PASSED                    [ 21%]
+tests/api/test_task_api.py::test_malformed_json PASSED                   [ 28%]
+tests/api/test_task_api.py::test_leap_year_boundary PASSED               [ 35%]
+tests/api/test_task_api.py::test_invalid_calendar_boundary PASSED        [ 42%]
+tests/api/test_task_api.py::test_missing_resource PASSED                 [ 50%]
+tests/api/test_task_api.py::test_update_title_and_completion PASSED      [ 57%]
+tests/api/test_task_api.py::test_delete_and_not_found PASSED             [ 64%]
+tests/api/test_task_api.py::test_empty_title_rejected FAILED             [ 71%]
+tests/api/test_task_api.py::test_numeric_deadline_validation FAILED      [ 78%]
+tests/api/test_task_api.py::test_clear_optional_deadline FAILED          [ 85%]
+tests/api/test_task_api.py::test_non_object_update_payload FAILED        [ 92%]
+tests/api/test_task_api.py::test_null_title_rejected FAILED              [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_empty_title_rejected ___________________________
+tests/api/test_task_api.py:94: in test_empty_title_rejected
+    assert response.status_code == 400, f"Empty title accepted: {response.status_code} {response.text}"
+E   AssertionError: Empty title accepted: 201 {"completed":false,"deadline":null,"id":1,"title":""}
+E     
+E   assert 201 == 400
+E    +  where 201 = <Response [201]>.status_code
+_______________________ test_numeric_deadline_validation _______________________
+tests/api/test_task_api.py:103: in test_numeric_deadline_validation
+    assert response.status_code == 400, f"Wrong-type deadline returned {response.status_code}: {response.text}"
+E   AssertionError: Wrong-type deadline returned 500: <!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
+E     
+E   assert 500 == 400
+E    +  where 500 = <Response [500]>.status_code
+_________________________ test_clear_optional_deadline _________________________
+tests/api/test_task_api.py:115: in test_clear_optional_deadline
+    assert response.json()["deadline"] is None, f"Deadline was not cleared: {response.text}"
+E   AssertionError: Deadline was not cleared: {"completed":false,"deadline":"2026-12-15","id":1,"title":"SQA API-12 5fe36d39"}
+E     
+E   assert '2026-12-15' is None
+________________________ test_non_object_update_payload ________________________
+tests/api/test_task_api.py:126: in test_non_object_update_payload
+    assert response.status_code == 400, f"JSON array returned {response.status_code}: {response.text}"
+E   AssertionError: JSON array returned 500: <!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
+E     
+E   assert 500 == 400
+E    +  where 500 = <Response [500]>.status_code
+___________________________ test_null_title_rejected ___________________________
+tests/api/test_task_api.py:135: in test_null_title_rejected
+    assert response.status_code == 400, f"Null title returned {response.status_code}: {response.text}"
+E   AssertionError: Null title returned 500: <!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
+E     
+E   assert 500 == 400
+E    +  where 500 = <Response [500]>.status_code
+- generated xml file: /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/SQA_Project/test-results/final-01/api/junit.xml -
+=========================== short test summary info ============================
+FAILED tests/api/test_task_api.py::test_empty_title_rejected - AssertionError...
+FAILED tests/api/test_task_api.py::test_numeric_deadline_validation - Asserti...
+FAILED tests/api/test_task_api.py::test_clear_optional_deadline - AssertionEr...
+FAILED tests/api/test_task_api.py::test_non_object_update_payload - Assertion...
+FAILED tests/api/test_task_api.py::test_null_title_rejected - AssertionError:...
+========================= 5 failed, 9 passed in 0.63s ==========================

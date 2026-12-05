@@ -1,0 +1,7 @@
+[
+  {
+    "id": "task-title",
+    "type": "text",
+    "placeholder": "Add a new task..."
+  }
+]

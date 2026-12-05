@@ -1,0 +1,68 @@
+{
+  "environment": {
+    "timestamp_dhaka": "2026-12-06T01:30:08.326508+06:00",
+    "os": "macOS-27.3-arm64-arm-64bit",
+    "python": "3.11.14 (main, Oct  9 2025, 16:16:55) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "application": {
+      "name": "Flask Task Manager",
+      "repository": "https://github.com/BinaryNectar/task-manager.git",
+      "commit": "83d90a8b6bf970a93028e56f1dbe66926bbbeab0",
+      "source_directory": "../.work/application",
+      "selection": "One small, existing Python application with a service layer, REST CRUD, SQLite, and a browser UI. Functional areas: task lifecycle, completion tracking, deadline management.",
+      "modifications": "No upstream source changes. The QA harness uses a temporary working directory for SQLite and rewrites only CDN asset URLs to an identical local asset cache."
+    },
+    "packages": {
+      "Flask": "2.2.2",
+      "Werkzeug": "2.2.2",
+      "SQLAlchemy": "2.1.9",
+      "pytest": "9.2.0",
+      "selenium": "4.54.0",
+      "playwright": "1.65.3",
+      "requests": "2.34.2",
+      "pytest-cov": "7.1.0"
+    },
+    "pytest_exit_code": 0
+  },
+  "tests": [
+    {
+      "id": "INT-01",
+      "nodeid": "tests/integration/test_data_flow.py::test_api_create_matches_sqlite",
+      "suite": "integration",
+      "status": "Pass",
+      "duration_seconds": 0.3846,
+      "detail": ""
+    },
+    {
+      "id": "INT-02",
+      "nodeid": "tests/integration/test_data_flow.py::test_api_create_appears_in_browser",
+      "suite": "integration",
+      "status": "Pass",
+      "duration_seconds": 1.8194,
+      "detail": ""
+    },
+    {
+      "id": "INT-03",
+      "nodeid": "tests/integration/test_data_flow.py::test_rejected_date_leaves_database_unchanged",
+      "suite": "integration",
+      "status": "Pass",
+      "duration_seconds": 0.0122,
+      "detail": ""
+    },
+    {
+      "id": "INT-04",
+      "nodeid": "tests/integration/test_data_flow.py::test_browser_create_complete_matches_sqlite",
+      "suite": "integration",
+      "status": "Pass",
+      "duration_seconds": 0.7645,
+      "detail": ""
+    },
+    {
+      "id": "INT-05",
+      "nodeid": "tests/integration/test_data_flow.py::test_delete_propagates_to_sqlite_and_ui",
+      "suite": "integration",
+      "status": "Pass",
+      "duration_seconds": 0.6388,
+      "detail": ""
+    }
+  ]
+}

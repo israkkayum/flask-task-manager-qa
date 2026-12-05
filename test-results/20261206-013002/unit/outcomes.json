@@ -1,0 +1,124 @@
+{
+  "environment": {
+    "timestamp_dhaka": "2026-12-06T01:30:03.563668+06:00",
+    "os": "macOS-27.3-arm64-arm-64bit",
+    "python": "3.11.14 (main, Oct  9 2025, 16:16:55) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "application": {
+      "name": "Flask Task Manager",
+      "repository": "https://github.com/BinaryNectar/task-manager.git",
+      "commit": "83d90a8b6bf970a93028e56f1dbe66926bbbeab0",
+      "source_directory": "../.work/application",
+      "selection": "One small, existing Python application with a service layer, REST CRUD, SQLite, and a browser UI. Functional areas: task lifecycle, completion tracking, deadline management.",
+      "modifications": "No upstream source changes. The QA harness uses a temporary working directory for SQLite and rewrites only CDN asset URLs to an identical local asset cache."
+    },
+    "packages": {
+      "Flask": "2.2.2",
+      "Werkzeug": "2.2.2",
+      "SQLAlchemy": "2.1.9",
+      "pytest": "9.2.0",
+      "selenium": "4.54.0",
+      "playwright": "1.65.3",
+      "requests": "2.34.2",
+      "pytest-cov": "7.1.0"
+    },
+    "pytest_exit_code": 0
+  },
+  "tests": [
+    {
+      "id": "UT-01",
+      "nodeid": "tests/unit/test_business_logic.py::test_parse_valid_deadline",
+      "suite": "unit",
+      "status": "Pass",
+      "duration_seconds": 0.2677,
+      "detail": ""
+    },
+    {
+      "id": "UT-02",
+      "nodeid": "tests/unit/test_business_logic.py::test_parse_leap_day",
+      "suite": "unit",
+      "status": "Pass",
+      "duration_seconds": 0.0004,
+      "detail": ""
+    },
+    {
+      "id": "UT-03",
+      "nodeid": "tests/unit/test_business_logic.py::test_reject_non_leap_day",
+      "suite": "unit",
+      "status": "Pass",
+      "duration_seconds": 0.0005,
+      "detail": ""
+    },
+    {
+      "id": "UT-04",
+      "nodeid": "tests/unit/test_business_logic.py::test_optional_deadline",
+      "suite": "unit",
+      "status": "Pass",
+      "duration_seconds": 0.0003,
+      "detail": ""
+    },
+    {
+      "id": "UT-05",
+      "nodeid": "tests/unit/test_business_logic.py::test_serialize_dated_completed_task",
+      "suite": "unit",
+      "status": "Pass",
+      "duration_seconds": 0.0008,
+      "detail": ""
+    },
+    {
+      "id": "UT-06",
+      "nodeid": "tests/unit/test_business_logic.py::test_serialize_optional_date_and_unicode",
+      "suite": "unit",
+      "status": "Pass",
+      "duration_seconds": 0.0003,
+      "detail": ""
+    },
+    {
+      "id": "UT-07",
+      "nodeid": "tests/unit/test_business_logic.py::test_service_create_defaults_and_commit",
+      "suite": "unit",
+      "status": "Pass",
+      "duration_seconds": 0.002,
+      "detail": ""
+    },
+    {
+      "id": "UT-08",
+      "nodeid": "tests/unit/test_business_logic.py::test_service_get_missing_closes_session",
+      "suite": "unit",
+      "status": "Pass",
+      "duration_seconds": 0.0011,
+      "detail": ""
+    },
+    {
+      "id": "UT-09",
+      "nodeid": "tests/unit/test_business_logic.py::test_service_update_false_is_not_ignored",
+      "suite": "unit",
+      "status": "Pass",
+      "duration_seconds": 0.0013,
+      "detail": ""
+    },
+    {
+      "id": "UT-10",
+      "nodeid": "tests/unit/test_business_logic.py::test_service_update_missing_does_not_commit",
+      "suite": "unit",
+      "status": "Pass",
+      "duration_seconds": 0.0011,
+      "detail": ""
+    },
+    {
+      "id": "UT-11",
+      "nodeid": "tests/unit/test_business_logic.py::test_service_delete_commits",
+      "suite": "unit",
+      "status": "Pass",
+      "duration_seconds": 0.0015,
+      "detail": ""
+    },
+    {
+      "id": "UT-12",
+      "nodeid": "tests/unit/test_business_logic.py::test_service_failure_still_closes_session",
+      "suite": "unit",
+      "status": "Pass",
+      "duration_seconds": 0.0015,
+      "detail": ""
+    }
+  ]
+}

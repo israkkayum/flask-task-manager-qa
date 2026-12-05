@@ -1,0 +1,104 @@
+﻿id,suite,requirement,objective_expected,preconditions,steps,status,actual,defect,evidence
+UT-01,unit,R-DEADLINE,A valid ISO date becomes the corresponding date value.,Isolated unit dependencies,tests/unit/test_business_logic.py::test_parse_valid_deadline,Pass,All stated assertions passed,,test-results/final-01/unit/execution.log
+UT-02,unit,R-DEADLINE,Leap-year February 29 is accepted.,Isolated unit dependencies,tests/unit/test_business_logic.py::test_parse_leap_day,Pass,All stated assertions passed,,test-results/final-01/unit/execution.log
+UT-03,unit,R-DEADLINE,February 29 in a non-leap year raises HTTP 400.,Isolated unit dependencies,tests/unit/test_business_logic.py::test_reject_non_leap_day,Pass,All stated assertions passed,,test-results/final-01/unit/execution.log
+UT-04,unit,R-DEADLINE,An omitted deadline remains None.,Isolated unit dependencies,tests/unit/test_business_logic.py::test_optional_deadline,Pass,All stated assertions passed,,test-results/final-01/unit/execution.log
+UT-05,unit,R-DATA,"Model serialization preserves ID, title, ISO date, and completion.",Isolated unit dependencies,tests/unit/test_business_logic.py::test_serialize_dated_completed_task,Pass,All stated assertions passed,,test-results/final-01/unit/execution.log
+UT-06,unit,R-DATA,Serialization preserves Unicode and a null optional deadline.,Isolated unit dependencies,tests/unit/test_business_logic.py::test_serialize_optional_date_and_unicode,Pass,All stated assertions passed,,test-results/final-01/unit/execution.log
+UT-07,unit,R-LIFECYCLE,"Create adds, commits, refreshes, and closes the session.",Isolated unit dependencies,tests/unit/test_business_logic.py::test_service_create_defaults_and_commit,Pass,All stated assertions passed,,test-results/final-01/unit/execution.log
+UT-08,unit,R-LIFECYCLE,Missing task raises TaskNotFoundError and closes the session.,Isolated unit dependencies,tests/unit/test_business_logic.py::test_service_get_missing_closes_session,Pass,All stated assertions passed,,test-results/final-01/unit/execution.log
+UT-09,unit,R-COMPLETION,An explicit False reopens a completed task without changing its title.,Isolated unit dependencies,tests/unit/test_business_logic.py::test_service_update_false_is_not_ignored,Pass,All stated assertions passed,,test-results/final-01/unit/execution.log
+UT-10,unit,R-LIFECYCLE,Updating an absent task raises and does not commit.,Isolated unit dependencies,tests/unit/test_business_logic.py::test_service_update_missing_does_not_commit,Pass,All stated assertions passed,,test-results/final-01/unit/execution.log
+UT-11,unit,R-LIFECYCLE,Delete removes the located object and commits exactly once.,Isolated unit dependencies,tests/unit/test_business_logic.py::test_service_delete_commits,Pass,All stated assertions passed,,test-results/final-01/unit/execution.log
+UT-12,unit,R-DATA,A commit failure propagates and the service always closes its session.,Isolated unit dependencies,tests/unit/test_business_logic.py::test_service_failure_still_closes_session,Pass,All stated assertions passed,,test-results/final-01/unit/execution.log
+API-01,api,R-LIFECYCLE,POST /tasks creates a JSON task with status 201 and default values.,Dedicated local database empty before test; application ready,tests/api/test_task_api.py::test_create_valid_task,Pass,All stated assertions passed,,test-results/final-01/api/evidence/API-01
+API-02,api,R-LIFECYCLE,GET /tasks/<id> returns the exact previously created task with status 200.,Dedicated local database empty before test; application ready,tests/api/test_task_api.py::test_retrieve_existing_task,Pass,All stated assertions passed,,test-results/final-01/api/evidence/API-02
+API-03,api,R-VALIDATION,POST /tasks without title returns 400 with explanatory feedback and stores nothing.,Dedicated local database empty before test; application ready,tests/api/test_task_api.py::test_missing_title,Pass,All stated assertions passed,,test-results/final-01/api/evidence/API-03
+API-04,api,R-VALIDATION,POST /tasks with malformed JSON returns 400 and stores nothing.,Dedicated local database empty before test; application ready,tests/api/test_task_api.py::test_malformed_json,Pass,All stated assertions passed,,test-results/final-01/api/evidence/API-04
+API-05,api,R-DEADLINE,POST /tasks accepts the valid leap-day boundary 2028-02-29.,Dedicated local database empty before test; application ready,tests/api/test_task_api.py::test_leap_year_boundary,Pass,All stated assertions passed,,test-results/final-01/api/evidence/API-05
+API-06,api,R-DEADLINE,POST /tasks rejects impossible 2027-02-29 with 400 and leaves no task.,Dedicated local database empty before test; application ready,tests/api/test_task_api.py::test_invalid_calendar_boundary,Pass,All stated assertions passed,,test-results/final-01/api/evidence/API-06
+API-07,api,R-LIFECYCLE,GET /tasks/<id> returns 404 for an absent resource.,Dedicated local database empty before test; application ready,tests/api/test_task_api.py::test_missing_resource,Pass,All stated assertions passed,,test-results/final-01/api/evidence/API-07
+API-08,api,R-COMPLETION,PUT /tasks/<id> updates title/completion and later GET preserves both.,Dedicated local database empty before test; application ready,tests/api/test_task_api.py::test_update_title_and_completion,Pass,All stated assertions passed,,test-results/final-01/api/evidence/API-08
+API-09,api,R-LIFECYCLE,DELETE /tasks/<id> returns empty 204; subsequent GET returns 404.,Dedicated local database empty before test; application ready,tests/api/test_task_api.py::test_delete_and_not_found,Pass,All stated assertions passed,,test-results/final-01/api/evidence/API-09
+API-10,api,A-01,Required titles must be nonblank; an empty title should return 400 and create nothing.,Dedicated local database empty before test; application ready,tests/api/test_task_api.py::test_empty_title_rejected,Fail,"tests/api/test_task_api.py:94: in test_empty_title_rejected
+    assert response.status_code == 400, f""Empty title accepted: {response.status_code} {response.text}""
+E   AssertionError: Empty title accepted: 201 {""completed"":false,""deadline"":null,""id"":1,""title"":""""}
+E     
+E   assert 201 == 400
+E    +  where 201 = <Response [201]>.status_code",DEF-01,test-results/final-01/api/evidence/API-10
+API-11,api,A-02,"Wrong-type deadline is a client error (400), never an unhandled server error.",Dedicated local database empty before test; application ready,tests/api/test_task_api.py::test_numeric_deadline_validation,Fail,"tests/api/test_task_api.py:103: in test_numeric_deadline_validation
+    assert response.status_code == 400, f""Wrong-type deadline returned {response.status_code}: {response.text}""
+E   AssertionError: Wrong-type deadline returned 500: <!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
+E     
+E   assert 500 == 400
+E    +  where 500 = <Response [500]>.status_code",DEF-02,test-results/final-01/api/evidence/API-11
+API-12,api,A-03,"Explicit null clears an optional deadline, while an omitted field preserves it.",Dedicated local database empty before test; application ready,tests/api/test_task_api.py::test_clear_optional_deadline,Fail,"tests/api/test_task_api.py:115: in test_clear_optional_deadline
+    assert response.json()[""deadline""] is None, f""Deadline was not cleared: {response.text}""
+E   AssertionError: Deadline was not cleared: {""completed"":false,""deadline"":""2026-12-15"",""id"":1,""title"":""SQA API-12 5fe36d39""}
+E     
+E   assert '2026-12-15' is None",DEF-03,test-results/final-01/api/evidence/API-12
+API-13,api,A-02,PUT expects a JSON object; a JSON array should return 400 without a state change.,Dedicated local database empty before test; application ready,tests/api/test_task_api.py::test_non_object_update_payload,Fail,"tests/api/test_task_api.py:126: in test_non_object_update_payload
+    assert response.status_code == 400, f""JSON array returned {response.status_code}: {response.text}""
+E   AssertionError: JSON array returned 500: <!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
+E     
+E   assert 500 == 400
+E    +  where 500 = <Response [500]>.status_code",DEF-04,test-results/final-01/api/evidence/API-13
+API-14,api,A-01,A null required title should return validation error 400 and store nothing.,Dedicated local database empty before test; application ready,tests/api/test_task_api.py::test_null_title_rejected,Fail,"tests/api/test_task_api.py:135: in test_null_title_rejected
+    assert response.status_code == 400, f""Null title returned {response.status_code}: {response.text}""
+E   AssertionError: Null title returned 500: <!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
+E     
+E   assert 500 == 400
+E    +  where 500 = <Response [500]>.status_code",DEF-01,test-results/final-01/api/evidence/API-14
+INT-01,integration,R-DATA,"HTTP route -> service -> SQLite persists exact task fields, read via independent SQL.",Dedicated local database empty before test; application ready,tests/integration/test_data_flow.py::test_api_create_matches_sqlite,Pass,All stated assertions passed,,test-results/final-01/integration/evidence/INT-01
+INT-02,integration,R-DATA,API -> database -> UI displays a newly created task after refresh.,Dedicated local database empty before test; application ready,tests/integration/test_data_flow.py::test_api_create_appears_in_browser,Pass,All stated assertions passed,,test-results/final-01/integration/evidence/INT-02
+INT-03,integration,R-VALIDATION,Invalid API date is rejected before service persistence; existing SQL data is unchanged.,Dedicated local database empty before test; application ready,tests/integration/test_data_flow.py::test_rejected_date_leaves_database_unchanged,Pass,All stated assertions passed,,test-results/final-01/integration/evidence/INT-03
+INT-04,integration,R-DATA,UI create -> completion -> backend -> independent SQL preserves title and completion.,Dedicated local database empty before test; application ready,tests/integration/test_data_flow.py::test_browser_create_complete_matches_sqlite,Pass,All stated assertions passed,,test-results/final-01/integration/evidence/INT-04
+INT-05,integration,R-DATA,API deletion propagates to independent SQLite and refreshed browser state.,Dedicated local database empty before test; application ready,tests/integration/test_data_flow.py::test_delete_propagates_to_sqlite_and_ui,Pass,All stated assertions passed,,test-results/final-01/integration/evidence/INT-05
+SEL-01,selenium,R-LIFECYCLE,"Create a task, reload, and verify the same visible title.",Dedicated local database empty before test; application ready,tests/selenium/test_browser.py::test_create_and_reload,Pass,All stated assertions passed,,test-results/final-01/selenium/evidence/SEL-01
+SEL-02,selenium,R-VALIDATION,Native required validation blocks an empty title and creates no record.,Dedicated local database empty before test; application ready,tests/selenium/test_browser.py::test_required_input_blocks_blank,Pass,All stated assertions passed,,test-results/final-01/selenium/evidence/SEL-02
+SEL-03,selenium,R-VALIDATION,Whitespace-only input is trimmed and never persisted.,Dedicated local database empty before test; application ready,tests/selenium/test_browser.py::test_whitespace_title_is_ignored,Pass,All stated assertions passed,,test-results/final-01/selenium/evidence/SEL-03
+SEL-04,selenium,R-LIFECYCLE,Create -> edit prompt -> reload preserves the edited title.,Dedicated local database empty before test; application ready,tests/selenium/test_browser.py::test_edit_workflow_and_reload,Pass,All stated assertions passed,,test-results/final-01/selenium/evidence/SEL-04
+SEL-05,selenium,R-COMPLETION,Create -> complete -> reopen updates checkbox and styling after reload.,Dedicated local database empty before test; application ready,tests/selenium/test_browser.py::test_complete_then_reopen,Pass,All stated assertions passed,,test-results/final-01/selenium/evidence/SEL-05
+SEL-06,selenium,R-LIFECYCLE,Create -> delete -> reload leaves no task row.,Dedicated local database empty before test; application ready,tests/selenium/test_browser.py::test_delete_persists_after_reload,Pass,All stated assertions passed,,test-results/final-01/selenium/evidence/SEL-06
+PW-01,playwright,R-LIFECYCLE,"Create a task, reload, and verify the same visible title.",Dedicated local database empty before test; application ready,tests/playwright/test_browser.py::test_create_and_reload,Pass,All stated assertions passed,,test-results/final-01/playwright/evidence/PW-01
+PW-02,playwright,R-VALIDATION,Native required validation blocks empty input and creates no record.,Dedicated local database empty before test; application ready,tests/playwright/test_browser.py::test_required_input_blocks_blank,Pass,All stated assertions passed,,test-results/final-01/playwright/evidence/PW-02
+PW-03,playwright,R-VALIDATION,Whitespace-only input is trimmed and never persisted.,Dedicated local database empty before test; application ready,tests/playwright/test_browser.py::test_whitespace_title_is_ignored,Pass,All stated assertions passed,,test-results/final-01/playwright/evidence/PW-03
+PW-04,playwright,R-LIFECYCLE,Create -> edit prompt -> reload preserves the edited title.,Dedicated local database empty before test; application ready,tests/playwright/test_browser.py::test_edit_workflow_and_reload,Pass,All stated assertions passed,,test-results/final-01/playwright/evidence/PW-04
+PW-05,playwright,R-COMPLETION,Create -> complete -> reopen updates checkbox and styling after reload.,Dedicated local database empty before test; application ready,tests/playwright/test_browser.py::test_complete_then_reopen,Pass,All stated assertions passed,,test-results/final-01/playwright/evidence/PW-05
+PW-06,playwright,R-LIFECYCLE,Create -> delete -> reload leaves no task row.,Dedicated local database empty before test; application ready,tests/playwright/test_browser.py::test_delete_persists_after_reload,Pass,All stated assertions passed,,test-results/final-01/playwright/evidence/PW-06
+PW-07,playwright,R-DEADLINE-UI,README-promised deadline entry must be available in the new-task form.,Dedicated local database empty before test; application ready,tests/playwright/test_browser.py::test_documented_deadline_control_exists,Fail,"tests/playwright/test_browser.py:78: in test_documented_deadline_control_exists
+    expect(page.locator('#new-task-form input[type=""date""]')).to_have_count(1)
+E   AssertionError: Locator expected to have count '1'
+E   Actual value: 0 
+E   Call log:
+E     - Expect ""to_have_count"" locator(""#new-task-form input[type=\""date\""]"") with timeout 5000ms
+E     - waiting for locator(""#new-task-form input[type=\""date\""]"")
+E       14 × locator resolved to 0 elements
+E          - unexpected value ""0""",DEF-05,test-results/final-01/playwright/evidence/PW-07
+NF-01,non_functional,R-ACCESS,"Create, complete, and delete a task using keyboard actions without a focus trap.",Dedicated local database empty before test; application ready,non_functional/test_quality_attributes.py::test_keyboard_create_complete_delete,Pass,All stated assertions passed,,test-results/final-01/non_functional/evidence/NF-01
+NF-02,non_functional,A-04,"The Add submit button needs a meaningful name describing Add/Create, not a private-use icon glyph.",Dedicated local database empty before test; application ready,non_functional/test_quality_attributes.py::test_add_button_accessible_name,Fail,"non_functional/test_quality_attributes.py:45: in test_add_button_accessible_name
+    expect(button).to_have_accessible_name(re.compile(r""\b(add|create)\b"", re.IGNORECASE))
+E   AssertionError: Locator expected to have accessible name
+E   Actual value:  
+E   Call log:
+E     - Expect ""to_have_accessible_name"" locator(""#new-task-form button"") with timeout 5000ms
+E     - waiting for locator(""#new-task-form button"")
+E       14 × locator resolved to <button type=""submit"" class=""btn btn-primary rounded-end"">…</button>
+E          - unexpected value """"
+E   
+E   Aria snapshot:
+E   - button """"",DEF-06,test-results/final-01/non_functional/evidence/NF-02
+NF-03,non_functional,R-COMPAT,Chromium at 1280x800 supports create/complete/reload without page errors or horizontal overflow.,Dedicated local database empty before test; application ready,non_functional/test_quality_attributes.py::test_chromium_workflow,Pass,All stated assertions passed,,test-results/final-01/non_functional/evidence/NF-03
+NF-04,non_functional,R-COMPAT,Chromium at 390x844 supports the same create/complete/reload workflow without errors or overflow.,Dedicated local database empty before test; application ready,non_functional/test_quality_attributes.py::test_mobile_viewport_workflow,Pass,All stated assertions passed,,test-results/final-01/non_functional/evidence/NF-04

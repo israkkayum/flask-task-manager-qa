@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="14" time="0.618" timestamp="2026-12-02T21:44:57.590008+06:00" hostname="israks-MacBook-Air.local"><testcase classname="tests.api.test_task_api" name="test_create_valid_task" time="0.394" /><testcase classname="tests.api.test_task_api" name="test_retrieve_existing_task" time="0.015" /><testcase classname="tests.api.test_task_api" name="test_missing_title" time="0.010" /><testcase classname="tests.api.test_task_api" name="test_malformed_json" time="0.010" /><testcase classname="tests.api.test_task_api" name="test_leap_year_boundary" time="0.013" /><testcase classname="tests.api.test_task_api" name="test_invalid_calendar_boundary" time="0.009" /><testcase classname="tests.api.test_task_api" name="test_missing_resource" time="0.009" /><testcase classname="tests.api.test_task_api" name="test_update_title_and_completion" time="0.016" /><testcase classname="tests.api.test_task_api" name="test_delete_and_not_found" time="0.013" /><testcase classname="tests.api.test_task_api" name="test_empty_title_rejected" time="0.013"><failure message="AssertionError: Empty title accepted: 201 {&quot;completed&quot;:false,&quot;deadline&quot;:null,&quot;id&quot;:1,&quot;title&quot;:&quot;&quot;}&#10;  &#10;assert 201 == 400&#10; +  where 201 = &lt;Response [201]&gt;.status_code">tests/api/test_task_api.py:94: in test_empty_title_rejected
+    assert response.status_code == 400, f"Empty title accepted: {response.status_code} {response.text}"
+E   AssertionError: Empty title accepted: 201 {"completed":false,"deadline":null,"id":1,"title":""}
+E     
+E   assert 201 == 400
+E    +  where 201 = &lt;Response [201]&gt;.status_code</failure></testcase><testcase classname="tests.api.test_task_api" name="test_numeric_deadline_validation" time="0.011"><failure message="AssertionError: Wrong-type deadline returned 500: &lt;!doctype html&gt;&#10;  &lt;html lang=en&gt;&#10;  &lt;title&gt;500 Internal Server Error&lt;/title&gt;&#10;  &lt;h1&gt;Internal Server Error&lt;/h1&gt;&#10;  &lt;p&gt;The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.&lt;/p&gt;&#10;  &#10;assert 500 == 400&#10; +  where 500 = &lt;Response [500]&gt;.status_code">tests/api/test_task_api.py:103: in test_numeric_deadline_validation
+    assert response.status_code == 400, f"Wrong-type deadline returned {response.status_code}: {response.text}"
+E   AssertionError: Wrong-type deadline returned 500: &lt;!doctype html&gt;
+E     &lt;html lang=en&gt;
+E     &lt;title&gt;500 Internal Server Error&lt;/title&gt;
+E     &lt;h1&gt;Internal Server Error&lt;/h1&gt;
+E     &lt;p&gt;The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.&lt;/p&gt;
+E     
+E   assert 500 == 400
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="tests.api.test_task_api" name="test_clear_optional_deadline" time="0.014"><failure message="AssertionError: Deadline was not cleared: {&quot;completed&quot;:false,&quot;deadline&quot;:&quot;2026-12-15&quot;,&quot;id&quot;:1,&quot;title&quot;:&quot;SQA API-12 5fe36d39&quot;}&#10;  &#10;assert '2026-12-15' is None">tests/api/test_task_api.py:115: in test_clear_optional_deadline
+    assert response.json()["deadline"] is None, f"Deadline was not cleared: {response.text}"
+E   AssertionError: Deadline was not cleared: {"completed":false,"deadline":"2026-12-15","id":1,"title":"SQA API-12 5fe36d39"}
+E     
+E   assert '2026-12-15' is None</failure></testcase><testcase classname="tests.api.test_task_api" name="test_non_object_update_payload" time="0.014"><failure message="AssertionError: JSON array returned 500: &lt;!doctype html&gt;&#10;  &lt;html lang=en&gt;&#10;  &lt;title&gt;500 Internal Server Error&lt;/title&gt;&#10;  &lt;h1&gt;Internal Server Error&lt;/h1&gt;&#10;  &lt;p&gt;The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.&lt;/p&gt;&#10;  &#10;assert 500 == 400&#10; +  where 500 = &lt;Response [500]&gt;.status_code">tests/api/test_task_api.py:126: in test_non_object_update_payload
+    assert response.status_code == 400, f"JSON array returned {response.status_code}: {response.text}"
+E   AssertionError: JSON array returned 500: &lt;!doctype html&gt;
+E     &lt;html lang=en&gt;
+E     &lt;title&gt;500 Internal Server Error&lt;/title&gt;
+E     &lt;h1&gt;Internal Server Error&lt;/h1&gt;
+E     &lt;p&gt;The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.&lt;/p&gt;
+E     
+E   assert 500 == 400
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase><testcase classname="tests.api.test_task_api" name="test_null_title_rejected" time="0.029"><failure message="AssertionError: Null title returned 500: &lt;!doctype html&gt;&#10;  &lt;html lang=en&gt;&#10;  &lt;title&gt;500 Internal Server Error&lt;/title&gt;&#10;  &lt;h1&gt;Internal Server Error&lt;/h1&gt;&#10;  &lt;p&gt;The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.&lt;/p&gt;&#10;  &#10;assert 500 == 400&#10; +  where 500 = &lt;Response [500]&gt;.status_code">tests/api/test_task_api.py:135: in test_null_title_rejected
+    assert response.status_code == 400, f"Null title returned {response.status_code}: {response.text}"
+E   AssertionError: Null title returned 500: &lt;!doctype html&gt;
+E     &lt;html lang=en&gt;
+E     &lt;title&gt;500 Internal Server Error&lt;/title&gt;
+E     &lt;h1&gt;Internal Server Error&lt;/h1&gt;
+E     &lt;p&gt;The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.&lt;/p&gt;
+E     
+E   assert 500 == 400
+E    +  where 500 = &lt;Response [500]&gt;.status_code</failure></testcase></testsuite></testsuites>

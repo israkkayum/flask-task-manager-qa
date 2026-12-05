@@ -1,0 +1,89 @@
+[
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 20:36:37 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 20:36:37 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/tasks",
+    "request": {
+      "json": {
+        "title": "SQA INT-02 6c326124"
+      }
+    },
+    "status": 201,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 20:36:39 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "73",
+      "Connection": "close"
+    },
+    "response": "{\"completed\":false,\"deadline\":null,\"id\":1,\"title\":\"SQA INT-02 6c326124\"}\n"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 20:36:39 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "75",
+      "Connection": "close"
+    },
+    "response": "[{\"completed\":false,\"deadline\":null,\"id\":1,\"title\":\"SQA INT-02 6c326124\"}]\n"
+  },
+  {
+    "method": "DELETE",
+    "endpoint": "/tasks/1",
+    "request": {},
+    "status": 204,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 20:36:39 GMT",
+      "Content-Type": "text/html; charset=utf-8",
+      "Connection": "close"
+    },
+    "response": ""
+  },
+  {
+    "method": "GET",
+    "endpoint": "/tasks",
+    "request": {},
+    "status": 200,
+    "headers": {
+      "Server": "Werkzeug/2.2.2 Python/3.11.14",
+      "Date": "Sat, 05 Dec 2026 20:36:39 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3",
+      "Connection": "close"
+    },
+    "response": "[]\n"
+  }
+]

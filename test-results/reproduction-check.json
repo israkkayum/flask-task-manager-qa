@@ -1,0 +1,12 @@
+{
+  "scope": "Fresh ZIP extraction and fresh pinned application clone. Reused the same locked Python 3.11 environment, installed browser binaries, and Selenium driver cache.",
+  "results_match_final_run": true,
+  "application_source_hashes_match": true,
+  "planned": 48,
+  "passed": 41,
+  "failed": 7,
+  "blocked": 0,
+  "not_run": 0,
+  "timestamp_dhaka": "2026-12-02T21:52:47.549767+06:00",
+  "evidence": "test-results/clean-archive-check/summary.json"
+}

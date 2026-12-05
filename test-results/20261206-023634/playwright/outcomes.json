@@ -1,0 +1,84 @@
+{
+  "environment": {
+    "timestamp_dhaka": "2026-12-06T02:37:03.585423+06:00",
+    "os": "macOS-27.3-arm64-arm-64bit",
+    "python": "3.11.14 (main, Oct  9 2025, 16:16:55) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "application": {
+      "name": "Flask Task Manager",
+      "repository": "https://github.com/BinaryNectar/task-manager.git",
+      "commit": "83d90a8b6bf970a93028e56f1dbe66926bbbeab0",
+      "source_directory": "../.work/application",
+      "selection": "One small, existing Python application with a service layer, REST CRUD, SQLite, and a browser UI. Functional areas: task lifecycle, completion tracking, deadline management.",
+      "modifications": "No upstream source changes. The QA harness uses a temporary working directory for SQLite and rewrites only CDN asset URLs to an identical local asset cache."
+    },
+    "packages": {
+      "Flask": "2.2.2",
+      "Werkzeug": "2.2.2",
+      "SQLAlchemy": "2.1.9",
+      "pytest": "9.2.0",
+      "selenium": "4.54.0",
+      "playwright": "1.65.3",
+      "requests": "2.34.2",
+      "pytest-cov": "7.1.0"
+    },
+    "pytest_exit_code": 1
+  },
+  "tests": [
+    {
+      "id": "PW-01",
+      "nodeid": "tests/playwright/test_browser.py::test_create_and_reload",
+      "suite": "playwright",
+      "status": "Pass",
+      "duration_seconds": 1.0506,
+      "detail": ""
+    },
+    {
+      "id": "PW-02",
+      "nodeid": "tests/playwright/test_browser.py::test_required_input_blocks_blank",
+      "suite": "playwright",
+      "status": "Pass",
+      "duration_seconds": 0.685,
+      "detail": ""
+    },
+    {
+      "id": "PW-03",
+      "nodeid": "tests/playwright/test_browser.py::test_whitespace_title_is_ignored",
+      "suite": "playwright",
+      "status": "Pass",
+      "duration_seconds": 0.5994,
+      "detail": ""
+    },
+    {
+      "id": "PW-04",
+      "nodeid": "tests/playwright/test_browser.py::test_edit_workflow_and_reload",
+      "suite": "playwright",
+      "status": "Pass",
+      "duration_seconds": 0.7759,
+      "detail": ""
+    },
+    {
+      "id": "PW-05",
+      "nodeid": "tests/playwright/test_browser.py::test_complete_then_reopen",
+      "suite": "playwright",
+      "status": "Pass",
+      "duration_seconds": 1.1739,
+      "detail": ""
+    },
+    {
+      "id": "PW-06",
+      "nodeid": "tests/playwright/test_browser.py::test_delete_persists_after_reload",
+      "suite": "playwright",
+      "status": "Pass",
+      "duration_seconds": 0.7555,
+      "detail": ""
+    },
+    {
+      "id": "PW-07",
+      "nodeid": "tests/playwright/test_browser.py::test_documented_deadline_control_exists",
+      "suite": "playwright",
+      "status": "Fail",
+      "duration_seconds": 5.5486,
+      "detail": "tests/playwright/test_browser.py:78: in test_documented_deadline_control_exists\n    expect(page.locator('#new-task-form input[type=\"date\"]')).to_have_count(1)\nE   AssertionError: Locator expected to have count '1'\nE   Actual value: 0 \nE   Call log:\nE     - Expect \"to_have_count\" locator(\"#new-task-form input[type=\\\"date\\\"]\") with timeout 5000ms\nE     - waiting for locator(\"#new-task-form input[type=\\\"date\\\"]\")\nE       14 \u00d7 locator resolved to 0 elements\nE          - unexpected value \"0\""
+    }
+  ]
+}

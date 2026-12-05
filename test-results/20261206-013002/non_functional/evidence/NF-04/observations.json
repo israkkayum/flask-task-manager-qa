@@ -1,0 +1,11 @@
+{
+  "engine": "chromium",
+  "version": "159.0.8154.6",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "page_errors": [],
+  "workflow": "Create -> complete -> reload",
+  "horizontal_overflow": false
+}

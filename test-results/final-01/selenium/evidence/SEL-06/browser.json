@@ -1,0 +1,33 @@
+{
+  "acceptInsecureCerts": false,
+  "browserName": "chrome",
+  "browserVersion": "158.0.8127.89",
+  "chrome": {
+    "chromedriverVersion": "158.0.8127.91 (c5a71dfdfc36ad35a0903e86a428da00c64661d8-refs/branch-heads/8127_36@{#35})",
+    "userDataDir": "/var/folders/wp/5x6gwg3j5s37hnf6r_dzvgvh0000gn/T/org.chromium.Chromium.scoped_dir.DQK6yb"
+  },
+  "fedcm:accounts": true,
+  "goog:chromeOptions": {
+    "debuggerAddress": "localhost:50808"
+  },
+  "goog:processID": 21776,
+  "networkConnectionEnabled": false,
+  "pageLoadStrategy": "normal",
+  "platformName": "mac",
+  "proxy": {},
+  "setWindowRect": true,
+  "strictFileInteractability": false,
+  "timeouts": {
+    "implicit": 0,
+    "pageLoad": 300000,
+    "script": 30000
+  },
+  "unhandledPromptBehavior": "dismiss and notify",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "webauthn:extension:cmtgKey": true,
+  "webauthn:extension:credBlob": true,
+  "webauthn:extension:largeBlob": true,
+  "webauthn:extension:minPinLength": true,
+  "webauthn:extension:prf": true,
+  "webauthn:virtualAuthenticators": true
+}

@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/.venv311/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/SQA_Project
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 6 items
+
+tests/selenium/test_browser.py::test_create_and_reload PASSED            [ 16%]
+tests/selenium/test_browser.py::test_required_input_blocks_blank PASSED  [ 33%]
+tests/selenium/test_browser.py::test_whitespace_title_is_ignored PASSED  [ 50%]
+tests/selenium/test_browser.py::test_edit_workflow_and_reload PASSED     [ 66%]
+tests/selenium/test_browser.py::test_complete_then_reopen PASSED         [ 83%]
+tests/selenium/test_browser.py::test_delete_persists_after_reload PASSED [100%]
+
+- generated xml file: /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/SQA_Project/test-results/final-01/selenium/junit.xml -
+============================== 6 passed in 15.11s ==============================

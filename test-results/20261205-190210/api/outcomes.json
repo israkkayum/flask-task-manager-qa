@@ -1,0 +1,140 @@
+{
+  "environment": {
+    "timestamp_dhaka": "2026-12-05T19:02:12.108271+06:00",
+    "os": "macOS-27.3-arm64-arm-64bit",
+    "python": "3.11.14 (main, Oct  9 2025, 16:16:55) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "application": {
+      "name": "Flask Task Manager",
+      "repository": "https://github.com/BinaryNectar/task-manager.git",
+      "commit": "83d90a8b6bf970a93028e56f1dbe66926bbbeab0",
+      "source_directory": "../.work/application",
+      "selection": "One small, existing Python application with a service layer, REST CRUD, SQLite, and a browser UI. Functional areas: task lifecycle, completion tracking, deadline management.",
+      "modifications": "No upstream source changes. The QA harness uses a temporary working directory for SQLite and rewrites only CDN asset URLs to an identical local asset cache."
+    },
+    "packages": {
+      "Flask": "2.2.2",
+      "Werkzeug": "2.2.2",
+      "SQLAlchemy": "2.1.9",
+      "pytest": "9.2.0",
+      "selenium": "4.54.0",
+      "playwright": "1.65.3",
+      "requests": "2.34.2",
+      "pytest-cov": "7.1.0"
+    },
+    "pytest_exit_code": 1
+  },
+  "tests": [
+    {
+      "id": "API-01",
+      "nodeid": "tests/api/test_task_api.py::test_create_valid_task",
+      "suite": "api",
+      "status": "Pass",
+      "duration_seconds": 0.3762,
+      "detail": ""
+    },
+    {
+      "id": "API-02",
+      "nodeid": "tests/api/test_task_api.py::test_retrieve_existing_task",
+      "suite": "api",
+      "status": "Pass",
+      "duration_seconds": 0.0121,
+      "detail": ""
+    },
+    {
+      "id": "API-03",
+      "nodeid": "tests/api/test_task_api.py::test_missing_title",
+      "suite": "api",
+      "status": "Pass",
+      "duration_seconds": 0.011,
+      "detail": ""
+    },
+    {
+      "id": "API-04",
+      "nodeid": "tests/api/test_task_api.py::test_malformed_json",
+      "suite": "api",
+      "status": "Pass",
+      "duration_seconds": 0.0077,
+      "detail": ""
+    },
+    {
+      "id": "API-05",
+      "nodeid": "tests/api/test_task_api.py::test_leap_year_boundary",
+      "suite": "api",
+      "status": "Pass",
+      "duration_seconds": 0.0104,
+      "detail": ""
+    },
+    {
+      "id": "API-06",
+      "nodeid": "tests/api/test_task_api.py::test_invalid_calendar_boundary",
+      "suite": "api",
+      "status": "Pass",
+      "duration_seconds": 0.0077,
+      "detail": ""
+    },
+    {
+      "id": "API-07",
+      "nodeid": "tests/api/test_task_api.py::test_missing_resource",
+      "suite": "api",
+      "status": "Pass",
+      "duration_seconds": 0.0062,
+      "detail": ""
+    },
+    {
+      "id": "API-08",
+      "nodeid": "tests/api/test_task_api.py::test_update_title_and_completion",
+      "suite": "api",
+      "status": "Pass",
+      "duration_seconds": 0.0133,
+      "detail": ""
+    },
+    {
+      "id": "API-09",
+      "nodeid": "tests/api/test_task_api.py::test_delete_and_not_found",
+      "suite": "api",
+      "status": "Pass",
+      "duration_seconds": 0.0105,
+      "detail": ""
+    },
+    {
+      "id": "API-10",
+      "nodeid": "tests/api/test_task_api.py::test_empty_title_rejected",
+      "suite": "api",
+      "status": "Fail",
+      "duration_seconds": 0.0106,
+      "detail": "tests/api/test_task_api.py:94: in test_empty_title_rejected\n    assert response.status_code == 400, f\"Empty title accepted: {response.status_code} {response.text}\"\nE   AssertionError: Empty title accepted: 201 {\"completed\":false,\"deadline\":null,\"id\":1,\"title\":\"\"}\nE     \nE   assert 201 == 400\nE    +  where 201 = <Response [201]>.status_code"
+    },
+    {
+      "id": "API-11",
+      "nodeid": "tests/api/test_task_api.py::test_numeric_deadline_validation",
+      "suite": "api",
+      "status": "Fail",
+      "duration_seconds": 0.0092,
+      "detail": "tests/api/test_task_api.py:103: in test_numeric_deadline_validation\n    assert response.status_code == 400, f\"Wrong-type deadline returned {response.status_code}: {response.text}\"\nE   AssertionError: Wrong-type deadline returned 500: <!doctype html>\nE     <html lang=en>\nE     <title>500 Internal Server Error</title>\nE     <h1>Internal Server Error</h1>\nE     <p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\nE     \nE   assert 500 == 400\nE    +  where 500 = <Response [500]>.status_code"
+    },
+    {
+      "id": "API-12",
+      "nodeid": "tests/api/test_task_api.py::test_clear_optional_deadline",
+      "suite": "api",
+      "status": "Fail",
+      "duration_seconds": 0.0117,
+      "detail": "tests/api/test_task_api.py:115: in test_clear_optional_deadline\n    assert response.json()[\"deadline\"] is None, f\"Deadline was not cleared: {response.text}\"\nE   AssertionError: Deadline was not cleared: {\"completed\":false,\"deadline\":\"2026-12-15\",\"id\":1,\"title\":\"SQA API-12 83abc214\"}\nE     \nE   assert '2026-12-15' is None"
+    },
+    {
+      "id": "API-13",
+      "nodeid": "tests/api/test_task_api.py::test_non_object_update_payload",
+      "suite": "api",
+      "status": "Fail",
+      "duration_seconds": 0.0116,
+      "detail": "tests/api/test_task_api.py:126: in test_non_object_update_payload\n    assert response.status_code == 400, f\"JSON array returned {response.status_code}: {response.text}\"\nE   AssertionError: JSON array returned 500: <!doctype html>\nE     <html lang=en>\nE     <title>500 Internal Server Error</title>\nE     <h1>Internal Server Error</h1>\nE     <p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\nE     \nE   assert 500 == 400\nE    +  where 500 = <Response [500]>.status_code"
+    },
+    {
+      "id": "API-14",
+      "nodeid": "tests/api/test_task_api.py::test_null_title_rejected",
+      "suite": "api",
+      "status": "Fail",
+      "duration_seconds": 0.023,
+      "detail": "tests/api/test_task_api.py:135: in test_null_title_rejected\n    assert response.status_code == 400, f\"Null title returned {response.status_code}: {response.text}\"\nE   AssertionError: Null title returned 500: <!doctype html>\nE     <html lang=en>\nE     <title>500 Internal Server Error</title>\nE     <h1>Internal Server Error</h1>\nE     <p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>\nE     \nE   assert 500 == 400\nE    +  where 500 = <Response [500]>.status_code"
+    }
+  ]
+}

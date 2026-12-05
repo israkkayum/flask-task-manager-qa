@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/.venv311/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/SQA_Project
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 7 items
+
+tests/playwright/test_browser.py::test_create_and_reload PASSED          [ 14%]
+tests/playwright/test_browser.py::test_required_input_blocks_blank PASSED [ 28%]
+tests/playwright/test_browser.py::test_whitespace_title_is_ignored PASSED [ 42%]
+tests/playwright/test_browser.py::test_edit_workflow_and_reload PASSED   [ 57%]
+tests/playwright/test_browser.py::test_complete_then_reopen PASSED       [ 71%]
+tests/playwright/test_browser.py::test_delete_persists_after_reload PASSED [ 85%]
+tests/playwright/test_browser.py::test_documented_deadline_control_exists FAILED [100%]
+
+=================================== FAILURES ===================================
+___________________ test_documented_deadline_control_exists ____________________
+tests/playwright/test_browser.py:78: in test_documented_deadline_control_exists
+    expect(page.locator('#new-task-form input[type="date"]')).to_have_count(1)
+E   AssertionError: Locator expected to have count '1'
+E   Actual value: 0 
+E   Call log:
+E     - Expect "to_have_count" locator("#new-task-form input[type=\"date\"]") with timeout 5000ms
+E     - waiting for locator("#new-task-form input[type=\"date\"]")
+E       14 × locator resolved to 0 elements
+E          - unexpected value "0"
+- generated xml file: /Users/israkkayumchowdhury/MS-CSE/SQA/SQA Project/SQA_Project/test-results/20261206-013002/playwright/junit.xml -
+=========================== short test summary info ============================
+FAILED tests/playwright/test_browser.py::test_documented_deadline_control_exists
+========================= 1 failed, 6 passed in 10.12s =========================
